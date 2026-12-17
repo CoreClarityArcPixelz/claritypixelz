@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn2Learn | CORE CLARITY ARCHIVES</title>
+  <link rel="preconnect" href="<http></http>s://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #13161C;
+      --bg-card: #1C2027;
+      --bg-surface: #161920;
+      --copper: #C87D55;
+      --copper-bright: #E5A078;
+      --copper-border: rgba(200, 125, 85, 0.45);
+      --text-cream: #EFECE6;
+      --text-muted: #A4A9B3;
+      --divider: rgba(200, 125, 85, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background-color: var(--bg-outer);
+      color: var(--text-cream);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 10px 14px;
+    }
+
+    .archive-frame {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--copper-border);
+      border-radius: 18px;
+      padding: 13px 18px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Bild 1: Sektion 1 komprimerad & närmare ramtaket */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+    }
+
+    .brand-name {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--copper);
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo-box {
+      border: 1.5px solid var(--copper);
+      border-radius: 8px;
+      padding: 4px 9px 3px 9px;
+      background-color: rgba(200, 125, 85, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .living-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 12px;
+      margin: -4px 0 0 0;
+    }
+
+    .living-divider::before {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto 0;
+      transform: translateY(-50%);
+      height: 1.5px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(200, 125, 85, 0.35) 22%,
+        var(--copper-bright) 50%,
+        rgba(200, 125, 85, 0.35) 78%,
+        transparent 100%
+      );
+      box-shadow: 0 0 10px rgba(229, 160, 120, 0.35);
+    }
+
+    .divider-gem {
+      position: relative;
+      z-index: 1;
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, var(--copper-bright), var(--copper));
+      border: 1px solid #F3C1A2;
+      box-shadow: 0 0 12px rgba(229, 160, 120, 0.65);
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Bild 2: Sektion 2 (PRIO 1) – avskalad, fetare och lättläst säljtext */
+    .hero-block h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--text-cream);
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-block h1 span {
+      color: var(--copper-bright);
+    }
+
+    .bilingual-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .copy-sv {
+      color: var(--text-cream);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .copy-en {
+      color: var(--copper);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .hl {
+      font-weight: 800;
+      color: var(--text-cream);
+      text-decoration: underline;
+      text-decoration-color: var(--copper-bright);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    .hl-copper {
+      font-weight: 800;
+      color: var(--copper-bright);
+      text-decoration: underline;
+      text-decoration-color: rgba(229, 160, 120, 0.7);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    /* Bild 3 inbakad i Bild 4: Sektion 4 (PRIO 2) – oemotståndlig köpknapp med max 2 korta meningar */
+    .buy-button {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      text-decoration: none;
+      background: linear-gradient(145deg, #2A2F3A 0%, #171B22 52%, #2C211C 100%);
+      border: 2px solid var(--copper-bright);
+      border-radius: 15px;
+      padding: 18px 16px;
+      box-shadow:
+        0 0 22px rgba(229, 160, 120, 0.34),
+        inset 0 1px 1px rgba(255, 224, 200, 0.35),
+        0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .buy-button:hover {
+      transform: translateY(-2px);
+      border-color: #F4BE9D;
+      box-shadow:
+        0 0 28px rgba(229, 160, 120, 0.48),
+        inset 0 1px 2px rgba(255, 232, 214, 0.42),
+        0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .buy-line-1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--text-cream);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .buy-line-1 span {
+      color: var(--copper-bright);
+    }
+
+    .buy-line-2 {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--copper-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+    }
+
+    /* Bild 5 + Sista bilden: Kompakt packat utan att breda ut sig över två tunga sektioner */
+    .compact-bottom {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--copper-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .info-link {
+      background-color: var(--bg-card);
+      border: 1px solid var(--divider);
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-decoration: none;
+      color: var(--copper-bright);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-align: center;
+      transition: border-color 0.15s ease;
+    }
+
+    .info-link:hover {
+      border-color: var(--copper-bright);
+    }
+
+    details.about-details {
+      border: 1px solid var(--divider);
+      border-radius: 9px;
+      background-color: var(--bg-card);
+      overflow: hidden;
+    }
+
+    details.about-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--copper-bright);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    details.about-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.about-details summary::after {
+      content: "+";
+      font-size: 1rem;
+      color: var(--copper-bright);
+    }
+
+    details.about-details[open] summary::after {
+      content: "−";
+    }
+
+    .about-body {
+      padding: 9px 11px 11px 11px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .about-body p.about-en {
+      color: var(--copper);
+      font-size: 0.78rem;
+    }
+
+    .footer-compact {
+      padding-top: 9px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trust-line {
+      color: var(--text-cream);
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .trust-line-en {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+      margin-top: 2px;
+    }
+
+    .contact-label {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .contact-email {
+      color: var(--copper-bright);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="archive-frame">
+    <header>
+      <div class="brand-name">
+        CORE CLARITY<br>ARCHIVES
+      </div>
+
+      <div class="logo-box" aria-label="CCA Logo">
+        <svg width="82" height="34" viewBox="0 0 82 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="6" y="25" fill="#EFECE6" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="22" letter-spacing="1.5">CCA</text>
+          <g stroke="#C87D55" stroke-width="1.35" stroke-linecap="round">
+            <line x1="57.5" y1="6.5" x2="65.5" y2="27.5" />
+            <line x1="63.5" y1="5.5" x2="71.5" y2="26.5" />
+            <line x1="59.0" y1="10.5" x2="65.0" y2="9.7" />
+            <line x1="60.7" y1="15.0" x2="66.7" y2="14.2" />
+            <line x1="62.4" y1="19.5" x2="68.4" y2="18.7" />
+            <line x1="64.1" y1="24.0" x2="70.1" y2="23.2" />
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <div class="living-divider" aria-hidden="true">
+      <span class="divider-gem"></span>
+    </div>
+
+    <main>
+      <!-- Sektion 2 (PRIO 1): Avskalad, fetare och lättläst säljtext -->
+      <section class="hero-block">
+        <h1>Learn<span>2</span>Learn</h1>
+        <div class="bilingual-copy">
+          <p class="copy-sv">
+            Bygg <span class="hl">extra tusenlappar</span> i månaden och <span class="hl">slipp dyra</span> kurser – så här gör du när <span class="hl">ingen annan visar vägen</span>, <span class="hl">steg för steg</span>.
+          </p>
+          <p class="copy-en">
+            Earn <span class="hl-copper">extra income</span> monthly without <span class="hl-copper">costly courses</span> – move forward when <span class="hl-copper">no one shows the way</span>, <span class="hl-copper">step by step</span>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Sektion 4 (PRIO 2) + Bild 3 inbakad i max 2 korta meningar -->
+      <a href="https://buy.stripe.com/eVq3cv7Loc3b6nj15cebu02" class="buy-button">
+        <span class="buy-line-1">Köp Learn<span>2</span>Learn – 197 kr ($19 USD)</span>
+        <span class="buy-line-2">Engångsköp på svenska &amp; engelska. Öppna guiden direkt →</span>
+      </a>
+
+      <!-- Bild 5 + Sista bilden komprimerat packat -->
+      <div class="compact-bottom">
+        <nav class="info-row" aria-label="Villkor och integritet">
+          <a href="villkor.html" class="info-link">VILLKOR</a>
+          <a href="integritet.html" class="info-link">INTEGRITET</a>
+        </nav>
+
+        <details class="about-details">
+          <summary>OM OSS &amp; GUIDEN // ABOUT US &amp; GUIDE</summary>
+          <div class="about-body">
+            <p>
+              <strong>Vilka vi är &amp; varför guiden skapades:</strong> <span class="hl">Core Clarity Archives</span> står för mer värde än du betalar för. Vi byggde <span class="hl">Learn2Learn</span> så att du kan lära dig ett nytt område <span class="hl">steg för steg</span> – även när du börjar helt från noll.
+            </p>
+            <p>
+              <strong>Vår riktning framåt:</strong> I vårt namn bygger vi praktiska guider och verktyg för verklig färdighet och egna intäkter. Du kan alltid kontakta oss när du vill på <span class="hl">coreclarity.arc@gmail.com</span>.
+            </p>
+            <p class="about-en">
+              <strong>About us &amp; the guide:</strong> Built on delivering more value than paid for, <span class="hl-copper">Core Clarity Archives</span> creates practical guides to master new skills <span class="hl-copper">step by step</span> and grow independent income. Reach out anytime at <span class="hl-copper">coreclarity.arc@gmail.com</span>.
+            </p>
+          </div>
+        </details>
+
+        <div class="footer-compact">
+          <p class="trust-line">Vi finns nära till hands och svarar personligen när du hör av dig med frågor.</p>
+          <p class="trust-line-en">We stay close and answer personally whenever you reach out with questions.</p>
+          <div class="contact-row">
+            <span class="contact-label">KONTAKT / SUPPORT:</span>
+            <a href="mailto:coreclarity.arc@gmail.com" class="contact-email">coreclarity.arc@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Betalning Lyckades | CORE CLARITY ARCHIVES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #13161C;
+      --bg-card: #1C2027;
+      --bg-btn: #161920;
+      --copper: #C87D55;
+      --copper-bright: #E5A078;
+      --copper-border: rgba(200, 125, 85, 0.45);
+      --text-cream: #EFECE6;
+      --text-muted: #A4A9B3;
+      --divider: rgba(200, 125, 85, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100dvh;
+      background-color: var(--bg-outer);
+      color: var(--text-cream);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    /* Huvudkortet med samma rundade kopparram som i din guide */
+    .archive-frame {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--copper-border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Topp-header med namn till vänster och CCA-logga + stege till höger */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .brand-name {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--copper);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Logobox uppe till höger */
+    .logo-box {
+      border: 1.5px solid var(--copper);
+      border-radius: 8px;
+      padding: 5px 10px 4px 10px;
+      background-color: rgba(200, 125, 85, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Huvudinnehåll */
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      margin: auto 0;
+      padding: 20px 0;
+    }
+
+    .status-block h1,
+    .status-block h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--text-cream);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      margin-bottom: 10px;
+    }
+
+    .copper-subtext {
+      color: var(--copper);
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .mid-divider {
+      border: 0;
+      height: 1px;
+      background-color: var(--divider);
+      width: 100%;
+    }
+
+    /* Knapp till Learn2Learn med skinande kopparkontur */
+    .cta-wrapper {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-button {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: linear-gradient(145deg, #232730 0%, #15181F 55%, #241C19 100%);
+      border: 2px solid var(--copper-bright);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: 
+        0 0 18px rgba(200, 125, 85, 0.28),
+        inset 0 1px 1px rgba(255, 220, 195, 0.25),
+        0 8px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      border-color: #F2B591;
+      box-shadow: 
+        0 0 24px rgba(229, 160, 120, 0.42),
+        inset 0 1px 2px rgba(255, 230, 210, 0.35),
+        0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    .cta-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--text-cream);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .cta-title span {
+      color: var(--copper-bright);
+    }
+
+    .cta-hint {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--copper-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Kontaktuppgifter längst ner */
+    footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .contact-label {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .contact-email {
+      color: var(--copper);
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      word-break: break-all;
+    }
+
+    .contact-email:hover {
+      color: var(--copper-bright);
+    }
+
+    /* Kompakt anpassning för lägre skärmar */
+    @media (max-height: 700px) {
+      body { padding: 10px; }
+      .archive-frame { padding: 18px 18px; }
+      main { gap: 16px; padding: 14px 0; }
+      .status-block h1, .status-block h2 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="archive-frame">
+    <header>
+      <div class="brand-name">
+        CORE CLARITY<br>ARCHIVES
+      </div>
+
+      <!-- CCA Logotyp med kontur-stege lutandes direkt intill A -->
+      <div class="logo-box" aria-label="CCA Logo">
+        <svg width="82" height="34" viewBox="0 0 82 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bokstäverna C C A -->
+          <text x="6" y="25" fill="#EFECE6" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="22" letter-spacing="1.5">CCA</text>
+          
+          <!-- Kontur-stege placerad tätt intill högra benet på A -->
+          <g stroke="#C87D55" stroke-width="1.35" stroke-linecap="round">
+            <!-- Vänster och höger steg-sida (lutande mot A) -->
+            <line x1="57.5" y1="6.5" x2="65.5" y2="27.5" />
+            <line x1="63.5" y1="5.5" x2="71.5" y2="26.5" />
+            <!-- Stegpinnar -->
+            <line x1="59.0" y1="10.5" x2="65.0" y2="9.7" />
+            <line x1="60.7" y1="15.0" x2="66.7" y2="14.2" />
+            <line x1="62.4" y1="19.5" x2="68.4" y2="18.7" />
+            <line x1="64.1" y1="24.0" x2="70.1" y2="23.2" />
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <main>
+      <section class="status-block">
+        <h1>BETALNING LYCKADES!</h1>
+        <p class="copper-subtext">Vi värdesätter din åsikt – ge oss din feedback.</p>
+      </section>
+
+      <hr class="mid-divider">
+
+      <section class="status-block">
+        <h2>PAYMENT SUCCESSFUL</h2>
+        <p class="copper-subtext">We value your opinion – please give us your feedback.</p>
+      </section>
+
+      <div class="cta-wrapper">
+        <a href="learn2learn.html" class="cta-button">
+          <span class="cta-title">Learn<span>2</span>Learn</span>
+          <span class="cta-hint">ÖPPNA GUIDEN // OPEN GUIDE →</span>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="contact-label">KONTAKT / SUPPORT</div>
+      <a href="mailto:coreclarity.arc@gmail.com" class="contact-email">coreclarity.arc@gmail.com</a>
+    </footer>
+  </div>
+
+</body>
+</html>

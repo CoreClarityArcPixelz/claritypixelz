@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+ <title>LEARN 2 LEARN — Steg-för-steg-guide | CORE CLARITY ARCHIVES</title>
+ <script src="https://cdn.tailwindcss.com"></script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+ 
+<script>
+ tailwind.config = {
+ theme: {
+ extend: {
+ colors: {
+ slateBase: '#1A1E24',
+ slateDeep: '#12151A',
+ slateCard: '#222730',
+ slateLight: '#2A303B',
+ borderCopper: 'rgba(200, 125, 85, 0.35)',
+ sand: '#EAE4DC',
+ mutedSand: '#B5ADA3',
+ copper: '#C87D55',
+ copperLight: '#DFA07E',
+ copperDark: '#9A5A38',
+ },
+ fontFamily: {
+ display: ['Cormorant Garamond', 'serif'],
+ sans: ['Plus Jakarta Sans', 'sans-serif'],
+ mono: ['JetBrains Mono', 'monospace'],
+ }
+ }
+ }
+ }
+</script>
+
+ <style>
+ * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+ html, body {
+   margin: 0; padding: 0; height: 100dvh; width: 100%;
+   background-color: #1A1E24; color: #EAE4DC;
+   font-family: 'Plus Jakarta Sans', sans-serif;
+   overflow: hidden; user-select: none;
+ }
+ textarea, input { user-select: text; }
+ .archive-surface {
+   position: relative;
+   background: linear-gradient(165deg, #242A33 0%, #181C22 55%, #1E222A 100%);
+   border: 1px solid rgba(200, 125, 85, 0.42);
+   box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(234, 228, 220, 0.12);
+ }
+ .archive-surface::before {
+   content: ""; position: absolute; inset: 0; border-radius: inherit;
+   background: radial-gradient(circle at 50% 10%, rgba(200, 125, 85, 0.14), transparent 62%);
+   pointer-events: none;
+ }
+ .logo-learn { color: #EAE4DC; letter-spacing: 0.01em; }
+ .logo-two { color: #C87D55; font-style: italic; }
+ .btn-next {
+   background: linear-gradient(135deg, #C87D55 0%, #B36841 100%);
+   color: #12151A; border: 1px solid #DFA07E;
+   box-shadow: 0 4px 0 #703E23, 0 10px 24px rgba(200, 125, 85, 0.28);
+   transition: transform 0.1s ease, filter 0.12s ease;
+ }
+ .btn-next:hover { filter: brightness(1.06); }
+ .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #703E23; }
+ .btn-hand {
+   background: linear-gradient(180deg, #2B313C 0%, #1F242C 100%);
+   color: #EAE4DC; border: 1px solid #C87D55;
+   box-shadow: 0 3px 0 #101318, 0 6px 16px rgba(0, 0, 0, 0.35);
+ }
+ .btn-break {
+   background: linear-gradient(180deg, #222730 0%, #171B21 100%);
+   color: #EAE4DC; border: 1px solid rgba(200, 125, 85, 0.38);
+   box-shadow: 0 3px 0 #0F1216;
+ }
+ @keyframes screenIn {
+   from { opacity: 0; transform: translateY(8px); }
+   to { opacity: 1; transform: translateY(0); }
+ }
+ .screen-animate { animation: screenIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+ .card-scroll::-webkit-scrollbar { width: 4px; }
+ .card-scroll::-webkit-scrollbar-track { background: transparent; }
+ .card-scroll::-webkit-scrollbar-thumb { background: rgba(200, 125, 85, 0.38); border-radius: 4px; }
+ </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-full bg-slateBase text-sand">
+
+ <header id="topBar" class="hidden shrink-0 h-14 px-4 sm:px-6 border-b border-borderCopper bg-slateDeep flex items-center justify-between z-30">
+   <button onclick="prevScreen()" class="h-10 px-3 rounded-lg bg-slateCard border border-borderCopper flex items-center gap-1.5 text-sand font-mono text-xs font-bold cursor-pointer">
+     <span class="text-base leading-none text-copper">←</span><span>TILLBAKA</span>
+   </button>
+   <div class="text-center">
+     <div id="topPhaseTag" class="font-mono text-[11px] font-bold tracking-widest text-copper uppercase">DEL 1</div>
+     <div id="topStepCounter" class="font-mono text-[10px] text-mutedSand">LEKTION 01</div>
+   </div>
+   <div class="flex items-center gap-1.5">
+     <button onclick="openContactModal()" class="h-10 px-2.5 rounded-lg bg-slateCard border border-borderCopper font-mono text-[11px] font-bold text-sand cursor-pointer">✉</button>
+     <button onclick="openIndexModal()" class="h-10 px-3 rounded-lg bg-slateCard border border-borderCopper font-mono text-[11px] font-bold text-copperLight uppercase cursor-pointer">SCHEMA</button>
+   </div>
+ </header>
+
+ <main id="screenViewport" class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col justify-between overflow-hidden"></main>
+
+ <footer id="bottomBar" class="shrink-0 w-full max-w-2xl mx-auto px-4 sm:px-6 pb-5 pt-2 bg-slateBase z-30">
+   <button id="primaryActionBtn" onclick="nextScreen()" class="btn-next w-full h-14 sm:h-16 rounded-xl font-sans font-extrabold text-sm sm:text-base tracking-wide uppercase flex items-center justify-center gap-3 cursor-pointer">
+     <span id="primaryBtnLabel">NÄSTA STEG — STARTA GUIDEN →</span>
+   </button>
+ </footer>
+
+ <!-- MODALER -->
+ <div id="explainModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
+   <div class="archive-surface w-full max-w-md rounded-2xl p-6 border-l-4 border-l-copper space-y-4 screen-animate">
+     <div class="font-mono text-xs font-extrabold tracking-widest text-copper uppercase border-b border-borderCopper pb-2">✋ LÄRARENS FÖRKLARING</div>
+     <p id="explainModalTextSv" class="text-sand text-base font-bold leading-snug"></p>
+     <div class="h-px w-12 bg-copper/40"></div>
+     <p id="explainModalTextEn" class="text-mutedSand text-sm font-semibold leading-snug"></p>
+     <button onclick="closeExplainModal()" class="btn-next w-full h-12 rounded-xl font-sans text-xs font-extrabold uppercase cursor-pointer">✓ JAG FÖRSTÅR</button>
+   </div>
+ </div>
+
+ <div id="insightModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
+   <div class="archive-surface w-full max-w-md rounded-2xl p-6 border-l-4 border-l-copperLight space-y-4 screen-animate">
+     <div id="insightModalHeader" class="font-mono text-xs font-extrabold tracking-widest text-copperLight uppercase border-b border-borderCopper pb-2">☕ RAST & PEPP</div>
+     <p id="insightModalTextSv" class="text-sand text-base font-extrabold leading-snug"></p>
+     <div class="h-px w-12 bg-copper/40"></div>
+     <p id="insightModalTextEn" class="text-copperLight text-sm font-bold leading-snug"></p>
+     <button onclick="closeInsightModal()" class="btn-break w-full h-12 rounded-xl font-sans text-xs font-extrabold uppercase cursor-pointer">☕ FORTSÄTT LEKTIONEN →</button>
+   </div>
+ </div>
+
+ <div id="contactModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+   <div class="archive-surface w-full max-w-md rounded-2xl p-5 border-l-4 border-l-copper space-y-3 screen-animate">
+     <div class="flex items-center justify-between border-b border-borderCopper pb-2">
+       <span class="font-mono text-xs font-extrabold text-copper uppercase">✉ KONTAKT // CORE CLARITY ARCHIVES</span>
+       <button onclick="closeContactModal()" class="px-2 py-1 rounded bg-slateLight text-sand font-mono text-xs font-bold cursor-pointer">✕</button>
+     </div>
+     <input id="contactName" type="text" placeholder="Ditt namn..." class="w-full rounded-lg bg-slateDeep border border-borderCopper p-2.5 text-sand text-sm outline-none" />
+     <textarea id="contactMessage" rows="4" placeholder="Skriv ditt meddelande..." class="w-full rounded-lg bg-slateDeep border border-borderCopper p-2.5 text-sand text-sm outline-none resize-none"></textarea>
+     <button onclick="sendContactForm()" class="btn-next w-full py-3 rounded-xl font-sans text-xs font-extrabold uppercase cursor-pointer">SKICKA MEDDELANDE →</button>
+     <div class="text-center font-mono text-[10px] text-mutedSand">coreclarity.arc@gmail.com</div>
+   </div>
+ </div>
+
+ <div id="indexModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+   <div class="archive-surface w-full max-w-lg max-h-[85dvh] rounded-2xl p-5 flex flex-col border border-borderCopper screen-animate">
+     <div class="flex items-center justify-between border-b border-borderCopper pb-3 mb-3 shrink-0">
+       <span class="font-mono text-xs font-extrabold text-copper uppercase">LEKTIONSSCHEMA</span>
+       <button onclick="closeIndexModal()" class="px-2.5 py-1 rounded bg-slateLight text-sand font-mono text-xs font-bold cursor-pointer">✕</button>
+     </div>
+     <div id="indexList" class="overflow-y-auto space-y-1.5 pr-1 card-scroll"></div>
+   </div>
+ </div>
+
+ <script>
+ const PEPP_MESSAGES = [
+   { tag: "☕ RAST 01 // SJÄLVTILLIT", sv: "Sluta tvivla på dig själv – du kan mer än du tror. Varje mästare började exakt där du sitter just nu.", en: "Stop doubting yourself — you are capable of more than you think." },
+   { tag: "☕ RAST 02 // DITT VÄRDE", sv: "Att du investerar den här stunden i dig själv bevisar att du tar din framtid på allvar.", en: "Investing this moment in yourself proves you take your future seriously." },
+   { tag: "☕ RAST 03 // FOKUS", sv: "Ta ditt liv i dina egna händer – steg för steg, sida för sida.", en: "Take your life into your own hands — step by step, page by page." }
+ ];
+
+ const STUDY_PLAN_PROMPT = `Agera som en pedagogisk lärare och studiearkitekt för CORE CLARITY ARCHIVES — LEARN 2 LEARN.
+Skapa en tydlig, tvåspråkig (Svenska + Engelska) studieplan uppdelad i 4 delar (Del 1: Grunden, Del 2: Byggstenarna, Del 3: Fördjupning, Del 4: Praktik & Mästerskap) med 3 konkreta delmoment och 2 gratis YouTube-sökförslag per del.
+HÄR ÄR KUNDENS SLUTMÅL: `;
+
+ const SCREENS = [
+   {
+     type: 'cover',
+     phaseTag: 'START // OMSLAG',
+     btnLabel: 'NÄSTA STEG — STARTA GUIDEN →'
+   },
+   {
+     type: 'step',
+     phaseTag: 'DEL 1 // SKOLBÄNKEN',
+     stepCode: 'LEKTION 01 // FÖRBEREDELSE',
+     title: 'STEG 1 — TA FRAM PENNA, BLOCK & LUGN PLATS',
+     enSub: 'STEP 1 — GET PENCIL, NOTEBOOK & A QUIET SPOT',
+     bodySv: 'Ta fram penna och anteckningsblock. Sätt dig lugnt och stäng av notiser på mobilen så att hjärnan får full fokus.',
+     bodyEn: 'Grab a pencil and a notebook. Sit somewhere quiet and silence phone notifications for deep focus.',
+     explainSv: 'Handskrift hjälper minnet mycket bättre än att bara läsa på en skärm.',
+     explainEn: 'Handwriting activates more parts of the brain than reading passively on a screen.',
+     peppIdx: 0,
+     btnLabel: 'NÄSTA STEG — SKRIV DITT MÅL →'
+   },
+   {
+     type: 'step',
+     phaseTag: 'DEL 2 // DITT MÅL',
+     stepCode: 'LEKTION 02 // BAKÅTMETODEN',
+     title: 'STEG 2 — SKRIV NER VAD DU VILL FÖRSTÅ',
+     enSub: 'STEP 2 — WRITE YOUR END GOAL',
+     bodySv: 'Skriv 1–2 enkla meningar på sida 1 i ditt block om vad du vill förstå eller kunna när du är klar.',
+     bodyEn: 'Write 1–2 simple sentences on page 1 about what you want to understand when you finish.',
+     explainSv: 'När du börjar med slutmålet slipper du läsa massor av onödig fakta.',
+     explainEn: 'Starting with the end goal saves you from unnecessary information.',
+     peppIdx: 1,
+     btnLabel: 'NÄSTA STEG — SKAPA STUDIEPLAN →'
+   },
+   {
+     type: 'stepDecode',
+     phaseTag: 'DEL 2 // STUDIEPLANEN',
+     stepCode: 'LEKTION 03 // AI-STUDIEPLAN',
+     title: 'STEG 3 — HÄMTA DIN PERSONLIGA STUDIEPLAN',
+     enSub: 'STEP 3 — GENERATE YOUR STUDY PLAN',
+     explainSv: 'Skriv in ditt mål här och tryck på knappen så skapar vår server din studieplan direkt på skärmen!',
+     explainEn: 'Enter your goal and press the button to generate your study plan right here on the screen!',
+     peppIdx: 2,
+     btnLabel: 'NÄSTA STEG — SÅ STUDERAR DU →'
+   },
+   {
+     type: 'step',
+     phaseTag: 'DEL 3 // METODEN',
+     stepCode: 'LEKTION 04 // AKTIV INLÄRNING',
+     title: 'STEG 4 — PAUSA, ANTECKNA & ÅTERBERÄTTA',
+     enSub: 'STEP 4 — PAUSE, NOTE & RECALL',
+     bodySv: 'Arbeta igenom del 1 till 4 i din studieplan. Pausa, skriv med egna ord i blocket och återberätta högt utan att tjuvkika.',
+     bodyEn: 'Work through parts 1–4 of your study plan. Pause, write in your own words, and recall out loud without peeking.',
+     explainSv: 'Att testa sig själv utan facit är det absolut snabbaste sättet att lära sig.',
+     explainEn: 'Testing yourself without looking is the fastest way to actually learn.',
+     peppIdx: 0,
+     btnLabel: 'BÖRJA OM FRÅN START'
+   }
+ ];
+
+ let currentIndex = 0;
+ let userGoalInput = '';
+
+ function renderScreen() {
+   const s = SCREENS[currentIndex];
+   const viewport = document.getElementById('screenViewport');
+   const topBar = document.getElementById('topBar');
+   const primaryLabel = document.getElementById('primaryBtnLabel');
+
+   if (s.type === 'cover') {
+     topBar.classList.add('hidden');
+   } else {
+     topBar.classList.remove('hidden');
+     document.getElementById('topPhaseTag').textContent = s.phaseTag;
+     document.getElementById('topStepCounter').textContent = `LEKTION ${String(currentIndex).padStart(2, '0')} / ${SCREENS.length - 1}`;
+   }
+   primaryLabel.textContent = s.btnLabel || 'NÄSTA STEG →';
+
+   if (s.type === 'cover') {
+     viewport.innerHTML = `
+       <div class="archive-surface flex-1 rounded-2xl p-6 sm:p-10 flex flex-col justify-between overflow-y-auto card-scroll screen-animate">
+         <div class="flex items-center justify-between border-b border-borderCopper pb-3">
+           <span class="font-mono text-[11px] font-bold tracking-widest text-copper uppercase">CORE CLARITY ARCHIVES</span>
+           <span class="font-mono text-[11px] font-bold tracking-widest text-copperLight uppercase">VOLYM 01 // GUIDE</span>
+         </div>
+         <div class="my-auto py-4 space-y-5">
+           <h1 class="font-display font-bold text-5xl sm:text-7xl leading-none">
+             <span class="logo-learn">Learn</span><span class="logo-two mx-0.5">2</span><span class="logo-learn">Learn</span>
+           </h1>
+           <div class="h-0.5 w-16 bg-copper rounded-full"></div>
+           <p class="text-sand text-base sm:text-xl font-bold leading-snug">
+             En enkel steg-för-steg-guide med inbyggd AI-studieplan. Lär dig vilket nytt ämne som helst från grunden.
+           </p>
+           <p class="text-mutedSand text-sm sm:text-base font-semibold leading-snug">
+             A simple step-by-step guide with a built-in AI study plan generator. Master any new subject from scratch.
+           </p>
+         </div>
+         <div class="pt-3 border-t border-borderCopper flex items-center justify-between font-mono text-[10px] text-mutedSand">
+           <span>© 2026 CORE CLARITY ARCHIVES</span>
+           <button onclick="openContactModal()" class="btn-break px-3 py-1.5 rounded-lg text-copperLight font-bold uppercase cursor-pointer">✉ KONTAKT</button>
+         </div>
+       </div>
+     `;
+   } else if (s.type === 'step') {
+     viewport.innerHTML = `
+       <div class="archive-surface flex-1 rounded-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto card-scroll screen-animate">
+         <div class="space-y-1 border-b border-borderCopper pb-3">
+           <span class="font-mono text-xs font-extrabold text-copper uppercase">${s.stepCode}</span>
+           <h2 class="text-sand text-xl sm:text-2xl font-extrabold">${s.title}</h2>
+           <p class="font-mono text-xs font-bold text-copperLight">${s.enSub}</p>
+         </div>
+         <div class="my-auto py-4 space-y-3">
+           <p class="text-sand text-base sm:text-lg font-bold leading-relaxed">${s.bodySv}</p>
+           <p class="text-mutedSand text-sm sm:text-base font-semibold leading-relaxed">${s.bodyEn}</p>
+         </div>
+         <div class="pt-3 border-t border-borderCopper space-y-2">
+           <button onclick="openExplainCurrent()" class="btn-hand w-full py-3 px-4 rounded-xl text-xs font-extrabold flex justify-between cursor-pointer">
+             <span>✋ Räck upp handen — Förklaring</span><span class="text-copper">VISA →</span>
+           </button>
+           <button onclick="openPeppModal(${s.peppIdx})" class="btn-break w-full py-3 px-4 rounded-xl text-xs font-bold flex justify-between cursor-pointer">
+             <span>☕ Ta rast — Pepp</span><span class="text-copperLight">ÖPPNA →</span>
+           </button>
+         </div>
+       </div>
+     `;
+   } else if (s.type === 'stepDecode') {
+     viewport.innerHTML = `
+       <div class="archive-surface flex-1 rounded-2xl p-5 sm:p-8 flex flex-col justify-between overflow-y-auto card-scroll screen-animate">
+         <div class="space-y-1 border-b border-borderCopper pb-3">
+           <span class="font-mono text-xs font-extrabold text-copper uppercase">${s.stepCode}</span>
+           <h2 class="text-sand text-lg sm:text-2xl font-extrabold">${s.title}</h2>
+           <p class="font-mono text-xs font-bold text-copperLight">${s.enSub}</p>
+         </div>
+
+         <div class="my-auto py-3 space-y-3">
+           <div class="bg-slateDeep/90 border border-borderCopper rounded-xl p-3.5 space-y-2">
+             <label for="goalInput" class="block font-mono text-[11px] font-extrabold text-copperLight uppercase">
+               SKRIV DITT MÅL // TYPE YOUR GOAL:
+             </label>
+             <textarea id="goalInput" oninput="userGoalInput = this.value" rows="3" placeholder="T.ex. Jag vill förstå hur fotosyntesen fungerar..." class="w-full rounded-lg bg-slateCard border border-borderCopper focus:border-copper p-2.5 text-sand text-sm font-semibold outline-none resize-none">${userGoalInput}</textarea>
+           </div>
+
+           <button id="generatePlanBtn" onclick="activateOneClickMission()" class="btn-next w-full py-4 px-4 rounded-xl font-sans text-sm font-extrabold tracking-wide uppercase cursor-pointer">
+             ⚡ SKAPA MIN STUDIEPLAN NU ⚡
+           </button>
+
+           <!-- SVARSRUTA FRÅN NETLIFY FUNCTION -->
+           <div id="planResultBox" class="hidden bg-slateDeep/95 border border-copper rounded-xl p-3.5 space-y-2">
+             <div class="flex items-center justify-between border-b border-borderCopper pb-1.5">
+               <span class="font-mono text-[11px] font-extrabold text-copper uppercase">DIN STUDIEPLAN</span>
+               <button onclick="copyGeneratedPlan()" class="px-2.5 py-1 rounded bg-slateLight text-copperLight font-mono text-[10px] font-bold uppercase cursor-pointer">KOPIERA</button>
+             </div>
+             <pre id="planResultText" class="whitespace-pre-wrap text-sand text-xs font-sans leading-relaxed max-h-60 overflow-y-auto card-scroll"></pre>
+           </div>
+         </div>
+
+         <div class="pt-2 border-t border-borderCopper space-y-2">
+           <button onclick="openExplainCurrent()" class="btn-hand w-full py-2.5 px-4 rounded-xl text-xs font-extrabold flex justify-between cursor-pointer">
+             <span>✋ Räck upp handen — Förklaring</span><span class="text-copper">VISA →</span>
+           </button>
+         </div>
+       </div>
+     `;
+   }
+ }
+
+ async function activateOneClickMission() {
+   const trimmedGoal = userGoalInput.trim();
+   if (!trimmedGoal) {
+     alert("Skriv in ditt mål i rutan först!");
+     const inputEl = document.getElementById('goalInput');
+     if (inputEl) inputEl.focus();
+     return;
+   }
+
+   const btn = document.getElementById('generatePlanBtn');
+   const resultBox = document.getElementById('planResultBox');
+   const resultText = document.getElementById('planResultText');
+   const fullPrompt = STUDY_PLAN_PROMPT + '"' + trimmedGoal + '"';
+
+   if (btn) { btn.disabled = true; btn.textContent = "⏳ SKAPAR DIN STUDIEPLAN..."; }
+   if (resultBox && resultText) {
+     resultBox.classList.remove('hidden');
+     resultText.textContent = "Ansluter till din studiearkitekt...";
+   }
+
+   try {
+     const res = await fetch("/.netlify/functions/generate-plan", {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify({ prompt: fullPrompt })
+     });
+
+     const data = await res.json();
+     if (!res.ok) {
+       throw new Error(data?.error || "Något gick fel på servern.");
+     }
+
+     if (resultText) {
+       resultText.textContent = data.plan || "Inget svar mottogs.";
+     }
+   } catch (err) {
+     if (resultText) {
+       resultText.textContent = "Kunde inte hämta studieplanen: " + err.message;
+     }
+   } finally {
+     if (btn) { btn.disabled = false; btn.textContent = "⚡ SKAPA MIN STUDIEPLAN NU ⚡"; }
+   }
+ }
+
+ function copyGeneratedPlan() {
+   const text = document.getElementById('planResultText')?.textContent || "";
+   if (!text) return;
+   if (navigator.clipboard && navigator.clipboard.writeText) {
+     navigator.clipboard.writeText(text).then(() => alert("Studieplanen är kopierad!"));
+   }
+ }
+
+ function nextScreen() {
+   if (currentIndex < SCREENS.length - 1) { currentIndex++; renderScreen(); }
+   else { currentIndex = 0; renderScreen(); }
+ }
+ function prevScreen() { if (currentIndex > 0) { currentIndex--; renderScreen(); } }
+ function jumpToScreen(idx) { currentIndex = idx; closeIndexModal(); renderScreen(); }
+ function openExplainCurrent() {
+   const s = SCREENS[currentIndex];
+   if (!s?.explainSv) return;
+   document.getElementById('explainModalTextSv').textContent = s.explainSv;
+   document.getElementById('explainModalTextEn').textContent = s.explainEn || '';
+   document.getElementById('explainModal').classList.remove('hidden');
+ }
+ function closeExplainModal() { document.getElementById('explainModal').classList.add('hidden'); }
+ function openPeppModal(idx) {
+   const item = PEPP_MESSAGES[idx % PEPP_MESSAGES.length];
+   document.getElementById('insightModalHeader').textContent = item.tag;
+   document.getElementById('insightModalTextSv').textContent = item.sv;
+   document.getElementById('insightModalTextEn').textContent = item.en;
+   document.getElementById('insightModal').classList.remove('hidden');
+ }
+ function closeInsightModal() { document.getElementById('insightModal').classList.add('hidden'); }
+ function openContactModal() { document.getElementById('contactModal').classList.remove('hidden'); }
+ function closeContactModal() { document.getElementById('contactModal').classList.add('hidden'); }
+ function sendContactForm() {
+   const msg = document.getElementById('contactMessage').value.trim();
+   if (!msg) return;
+   window.location.href = `mailto:coreclarity.arc@gmail.com?subject=${encodeURIComponent("LEARN 2 LEARN")}&body=${encodeURIComponent(msg)}`;
+ }
+ function openIndexModal() {
+   document.getElementById('indexList').innerHTML = SCREENS.map((scr, i) => `
+     <button onclick="jumpToScreen(${i})" class="w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-bold flex justify-between border ${i === currentIndex ? 'bg-copper text-slateDeep border-copperLight' : 'bg-slateDeep text-sand border-borderCopper'}">
+       <span>${String(i).padStart(2, '0')}. ${scr.title || 'START'}</span>
+     </button>
+   `).join('');
+   document.getElementById('indexModal').classList.remove('hidden');
+ }
+ function closeIndexModal() { document.getElementById('indexModal').classList.add('hidden'); }
+ window.onload = renderScreen;
+ </script>
+</body>
+</html>
