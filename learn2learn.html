@@ -4,10 +4,10 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
  <title>LEARN 2 LEARN — Steg-för-steg-guide | CORE CLARITY ARCHIVES</title>
- <script src="https://cdn.tailwindcss.com"></script>
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+ <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+ <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+ <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+ <link href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap)" rel="stylesheet">
  
 <script>
  tailwind.config = {
@@ -109,6 +109,40 @@
    </button>
  </footer>
 
+ <!-- ENGÅNGSPOPUP I HELSKÄRM (VISAS ENDAST FÖRSTA GÅNGEN) -->
+ <div id="firstTimeVipOverlay" class="hidden fixed inset-0 z-50 bg-slateDeep/98 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+   <div class="archive-surface w-full max-w-lg max-h-[92dvh] rounded-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto card-scroll screen-animate space-y-5">
+     <div class="space-y-4">
+       <div class="font-mono text-xs sm:text-sm font-extrabold tracking-wide text-copper uppercase border-b border-borderCopper pb-3 leading-snug">
+         GRATTIS DIN STUDIEPLAN MED FÄRDIGA LÄNKAR TILL UTBILDNINGSMATERIAL LADDAS NER JUST NU!
+       </div>
+
+       <div class="space-y-1">
+         <div class="font-mono text-[11px] font-bold text-copperLight uppercase">TITEL</div>
+         <div id="vipPlanTitle" class="text-sand text-lg sm:text-xl font-extrabold leading-snug"></div>
+       </div>
+
+       <div class="space-y-1">
+         <div class="font-mono text-[11px] font-bold text-copperLight uppercase">SAMMANFATTNING</div>
+         <p id="vipPlanSummary" class="text-sand text-sm sm:text-base font-semibold leading-relaxed"></p>
+       </div>
+
+       <p class="text-copperLight text-sm font-bold leading-relaxed border-t border-borderCopper pt-3">
+         och dessutom kan du fortsätta generera studieplaner om o h om igen helt gratis.
+       </p>
+
+       <p class="text-mutedSand text-sm font-semibold leading-relaxed">
+         Vi hoppas att du mår bra där du är. Kämpa hårt med dina studier har du frågor hör av dej till
+         <a href="mailto:coreclarity.arc@gmail.com" class="text-copperLight underline font-bold">coreclarity.arc@gmail.com</a>
+       </p>
+     </div>
+
+     <button onclick="dismissFirstTimeVipOverlay()" class="btn-next w-full h-14 rounded-xl font-sans text-sm font-extrabold tracking-wide uppercase cursor-pointer shrink-0">
+       Gå vidare →
+     </button>
+   </div>
+ </div>
+
  <!-- MODALER -->
  <div id="explainModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
    <div class="archive-surface w-full max-w-md rounded-2xl p-6 border-l-4 border-l-copper space-y-4 screen-animate">
@@ -154,15 +188,13 @@
  </div>
 
  <script>
+ const VIP_STORAGE_KEY = 'l2l_vip_popup_seen_v1';
+
  const PEPP_MESSAGES = [
    { tag: "☕ RAST 01 // SJÄLVTILLIT", sv: "Sluta tvivla på dig själv – du kan mer än du tror. Varje mästare började exakt där du sitter just nu.", en: "Stop doubting yourself — you are capable of more than you think." },
    { tag: "☕ RAST 02 // DITT VÄRDE", sv: "Att du investerar den här stunden i dig själv bevisar att du tar din framtid på allvar.", en: "Investing this moment in yourself proves you take your future seriously." },
    { tag: "☕ RAST 03 // FOKUS", sv: "Ta ditt liv i dina egna händer – steg för steg, sida för sida.", en: "Take your life into your own hands — step by step, page by page." }
  ];
-
- const STUDY_PLAN_PROMPT = `Agera som en pedagogisk lärare och studiearkitekt för CORE CLARITY ARCHIVES — LEARN 2 LEARN.
-Skapa en tydlig, tvåspråkig (Svenska + Engelska) studieplan uppdelad i 4 delar (Del 1: Grunden, Del 2: Byggstenarna, Del 3: Fördjupning, Del 4: Praktik & Mästerskap) med 3 konkreta delmoment och 2 gratis YouTube-sökförslag per del.
-HÄR ÄR KUNDENS SLUTMÅL: `;
 
  const SCREENS = [
    {
@@ -224,6 +256,178 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
 
  let currentIndex = 0;
  let userGoalInput = '';
+ let latestPlanData = null;
+
+ function escapeHtml(str = '') {
+   return String(str)
+     .replace(/&/g, '&amp;')
+     .replace(/</g, '&lt;')
+     .replace(/>/g, '&gt;')
+     .replace(/"/g, '&quot;');
+ }
+
+ function safeUrl(url = '') {
+   try {
+     const parsed = new URL(url);
+     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+       return parsed.href;
+     }
+   } catch (_) {}
+   return '#';
+ }
+
+ function renderPlanInBox(data) {
+   const resultText = document.getElementById('planResultText');
+   if (!resultText || !data) return;
+
+   const parts = Array.isArray(data.parts) ? data.parts : [];
+   const html = `
+     <div class="space-y-3">
+       <div class="border-b border-borderCopper pb-2">
+         <div class="font-mono text-[10px] text-copper uppercase font-bold">${escapeHtml(data.shortTitle || '')}</div>
+         <p class="text-xs text-mutedSand mt-1">${escapeHtml(data.shortSummary || '')}</p>
+       </div>
+       ${parts.map((part) => `
+         <div class="space-y-1.5 border-b border-borderCopper/50 pb-2.5 last:border-b-0">
+           <div class="font-mono text-xs font-extrabold text-copperLight">${escapeHtml(part.titleSv)} <span class="text-mutedSand font-normal">/ ${escapeHtml(part.titleEn)}</span></div>
+           <ul class="list-disc list-inside space-y-1 text-sand text-xs">
+             ${(part.milestones || []).map((m) => `<li>${escapeHtml(m)}</li>`).join('')}
+           </ul>
+           <div class="flex flex-wrap gap-2 pt-1">
+             ${(part.links || []).map((lnk) => `
+               <a href="${escapeHtml(safeUrl(lnk.url))}" target="_blank" rel="noopener noreferrer" class="inline-block px-2.5 py-1 rounded bg-slateLight border border-borderCopper text-copperLight text-[11px] font-bold hover:border-copper">
+                 ↗ ${escapeHtml(lnk.label)}
+               </a>
+             `).join('')}
+           </div>
+         </div>
+       `).join('')}
+     </div>
+   `;
+   resultText.innerHTML = html;
+ }
+
+ function buildDownloadableHtml(data) {
+   const parts = Array.isArray(data.parts) ? data.parts : [];
+   const bonus = Array.isArray(data.bonusPlatforms) ? data.bonusPlatforms : [];
+   const titleText = escapeHtml(data.shortTitle || `Studieplan: ${data.goal || ''}`);
+   const summaryText = escapeHtml(data.shortSummary || '');
+   const goalText = escapeHtml(data.goal || '');
+
+   const partsHtml = parts.map((part) => `
+     <section class="part">
+       <h2>${escapeHtml(part.titleSv)} <span>/ ${escapeHtml(part.titleEn)}</span></h2>
+       <ol>
+         ${(part.milestones || []).map((m) => `<li>${escapeHtml(m)}</li>`).join('')}
+       </ol>
+       <div class="links">
+         ${(part.links || []).map((lnk) => `
+           <a href="${escapeHtml(safeUrl(lnk.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}</a>
+         `).join('')}
+       </div>
+     </section>
+   `).join('');
+
+   const bonusHtml = bonus.map((item) => `
+     <li>
+       <a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(item.name)}</strong></a>
+       <span> — ${escapeHtml(item.desc || '')}</span>
+     </li>
+   `).join('');
+
+   return `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${titleText} — CORE CLARITY ARCHIVES</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #1A1E24; color: #EAE4DC; padding: 24px; line-height: 1.6; }
+    .wrap { max-width: 780px; margin: 0 auto; background: #222730; border: 1px solid rgba(200,125,85,0.45); border-radius: 16px; padding: 28px; }
+    .brand { font-size: 12px; letter-spacing: 0.14em; color: #C87D55; font-weight: 700; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; font-size: 28px; color: #EAE4DC; }
+    .goal { color: #DFA07E; font-weight: 600; margin-bottom: 12px; }
+    .summary { color: #B5ADA3; margin-bottom: 24px; }
+    .part { border-top: 1px solid rgba(200,125,85,0.3); padding: 18px 0; }
+    .part h2 { margin: 0 0 10px; font-size: 19px; color: #DFA07E; }
+    .part h2 span { font-size: 14px; color: #B5ADA3; font-weight: 500; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .links a { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #12151A; border: 1px solid #C87D55; color: #DFA07E; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .bonus { margin-top: 24px; border-top: 2px solid #C87D55; padding-top: 20px; }
+    .bonus h2 { margin: 0 0 10px; color: #C87D55; font-size: 20px; }
+    .bonus a { color: #DFA07E; }
+    .footer { margin-top: 28px; font-size: 12px; color: #B5ADA3; border-top: 1px solid rgba(200,125,85,0.25); padding-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">CORE CLARITY ARCHIVES // LEARN 2 LEARN</div>
+    <h1>${titleText}</h1>
+    <div class="goal">Mål: ${goalText}</div>
+    <p class="summary">${summaryText}</p>
+    ${partsHtml}
+    <section class="bonus">
+      <h2>Bonus: Gratis utbildningsplattformar</h2>
+      <ul>${bonusHtml}</ul>
+    </section>
+    <div class="footer">Skapad med Learn 2 Learn • Frågor: coreclarity.arc@gmail.com</div>
+  </div>
+</body>
+</html>`;
+ }
+
+ function triggerPlanDownload(data) {
+   const htmlContent = buildDownloadableHtml(data);
+   const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+   const url = URL.createObjectURL(blob);
+   const slug = (data.shortTitle || 'studieplan')
+     .toLowerCase()
+     .replace(/[^a-z0-9åäö]+/gi, '-')
+     .replace(/^-|-$/g, '')
+     .slice(0, 40) || 'studieplan';
+
+   const link = document.createElement('a');
+   link.href = url;
+   link.download = `${slug}-learn2learn.html`;
+   document.body.appendChild(link);
+   link.click();
+   document.body.removeChild(link);
+   setTimeout(() => URL.revokeObjectURL(url), 1500);
+ }
+
+ function hasSeenFirstTimeVip() {
+   try {
+     return localStorage.getItem(VIP_STORAGE_KEY) === 'true';
+   } catch (_) {
+     return false;
+   }
+ }
+
+ function markFirstTimeVipSeen() {
+   try {
+     localStorage.setItem(VIP_STORAGE_KEY, 'true');
+   } catch (_) {}
+ }
+
+ function showFirstTimeVipOverlay(data) {
+   const overlay = document.getElementById('firstTimeVipOverlay');
+   const titleEl = document.getElementById('vipPlanTitle');
+   const summaryEl = document.getElementById('vipPlanSummary');
+   if (!overlay) return;
+
+   if (titleEl) titleEl.textContent = data.shortTitle || `Studieplan: ${data.goal || ''}`;
+   if (summaryEl) summaryEl.textContent = data.shortSummary || '';
+   overlay.classList.remove('hidden');
+ }
+
+ function dismissFirstTimeVipOverlay() {
+   markFirstTimeVipSeen();
+   const overlay = document.getElementById('firstTimeVipOverlay');
+   if (overlay) {
+     overlay.classList.add('hidden');
+     overlay.remove();
+   }
+ }
 
  function renderScreen() {
    const s = SCREENS[currentIndex];
@@ -301,7 +505,7 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
              <label for="goalInput" class="block font-mono text-[11px] font-extrabold text-copperLight uppercase">
                SKRIV DITT MÅL // TYPE YOUR GOAL:
              </label>
-             <textarea id="goalInput" oninput="userGoalInput = this.value" rows="3" placeholder="T.ex. Jag vill förstå hur fotosyntesen fungerar..." class="w-full rounded-lg bg-slateCard border border-borderCopper focus:border-copper p-2.5 text-sand text-sm font-semibold outline-none resize-none">${userGoalInput}</textarea>
+             <textarea id="goalInput" oninput="userGoalInput = this.value" rows="3" placeholder="T.ex. Jag vill förstå hur fotosyntesen fungerar..." class="w-full rounded-lg bg-slateCard border border-borderCopper focus:border-copper p-2.5 text-sand text-sm font-semibold outline-none resize-none">${escapeHtml(userGoalInput)}</textarea>
            </div>
 
            <button id="generatePlanBtn" onclick="activateOneClickMission()" class="btn-next w-full py-4 px-4 rounded-xl font-sans text-sm font-extrabold tracking-wide uppercase cursor-pointer">
@@ -309,12 +513,12 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
            </button>
 
            <!-- SVARSRUTA FRÅN NETLIFY FUNCTION -->
-           <div id="planResultBox" class="hidden bg-slateDeep/95 border border-copper rounded-xl p-3.5 space-y-2">
+           <div id="planResultBox" class="${latestPlanData ? '' : 'hidden'} bg-slateDeep/95 border border-copper rounded-xl p-3.5 space-y-2">
              <div class="flex items-center justify-between border-b border-borderCopper pb-1.5">
                <span class="font-mono text-[11px] font-extrabold text-copper uppercase">DIN STUDIEPLAN</span>
                <button onclick="copyGeneratedPlan()" class="px-2.5 py-1 rounded bg-slateLight text-copperLight font-mono text-[10px] font-bold uppercase cursor-pointer">KOPIERA</button>
              </div>
-             <pre id="planResultText" class="whitespace-pre-wrap text-sand text-xs font-sans leading-relaxed max-h-60 overflow-y-auto card-scroll"></pre>
+             <div id="planResultText" class="text-sand text-xs font-sans leading-relaxed max-h-60 overflow-y-auto card-scroll"></div>
            </div>
          </div>
 
@@ -325,14 +529,20 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
          </div>
        </div>
      `;
+
+     if (latestPlanData) {
+       renderPlanInBox(latestPlanData);
+     }
    }
  }
 
  async function activateOneClickMission() {
+   const inputEl = document.getElementById('goalInput');
+   if (inputEl) userGoalInput = inputEl.value;
    const trimmedGoal = userGoalInput.trim();
+
    if (!trimmedGoal) {
      alert("Skriv in ditt mål i rutan först!");
-     const inputEl = document.getElementById('goalInput');
      if (inputEl) inputEl.focus();
      return;
    }
@@ -340,7 +550,6 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
    const btn = document.getElementById('generatePlanBtn');
    const resultBox = document.getElementById('planResultBox');
    const resultText = document.getElementById('planResultText');
-   const fullPrompt = STUDY_PLAN_PROMPT + '"' + trimmedGoal + '"';
 
    if (btn) { btn.disabled = true; btn.textContent = "⏳ SKAPAR DIN STUDIEPLAN..."; }
    if (resultBox && resultText) {
@@ -352,7 +561,7 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
      const res = await fetch("/.netlify/functions/generate-plan", {
        method: "POST",
        headers: { "Content-Type": "application/json" },
-       body: JSON.stringify({ prompt: fullPrompt })
+       body: JSON.stringify({ goal: trimmedGoal })
      });
 
      const data = await res.json();
@@ -360,8 +569,12 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
        throw new Error(data?.error || "Något gick fel på servern.");
      }
 
-     if (resultText) {
-       resultText.textContent = data.plan || "Inget svar mottogs.";
+     latestPlanData = data;
+     renderPlanInBox(data);
+
+     if (!hasSeenFirstTimeVip()) {
+       triggerPlanDownload(data);
+       showFirstTimeVipOverlay(data);
      }
    } catch (err) {
      if (resultText) {
@@ -373,10 +586,10 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
  }
 
  function copyGeneratedPlan() {
-   const text = document.getElementById('planResultText')?.textContent || "";
-   if (!text) return;
+   const plainText = document.getElementById('planResultText')?.innerText || "";
+   if (!plainText) return;
    if (navigator.clipboard && navigator.clipboard.writeText) {
-     navigator.clipboard.writeText(text).then(() => alert("Studieplanen är kopierad!"));
+     navigator.clipboard.writeText(plainText).then(() => alert("Studieplanen är kopierad!"));
    }
  }
 
@@ -418,7 +631,14 @@ HÄR ÄR KUNDENS SLUTMÅL: `;
    document.getElementById('indexModal').classList.remove('hidden');
  }
  function closeIndexModal() { document.getElementById('indexModal').classList.add('hidden'); }
- window.onload = renderScreen;
+
+ window.onload = () => {
+   if (hasSeenFirstTimeVip()) {
+     const overlay = document.getElementById('firstTimeVipOverlay');
+     if (overlay) overlay.remove();
+   }
+   renderScreen();
+ };
  </script>
 </body>
 </html>
