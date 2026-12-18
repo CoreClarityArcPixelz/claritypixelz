@@ -4,227 +4,246 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
  <title>LEARN 2 LEARN — Steg-för-steg-guide | CORE CLARITY ARCHIVES</title>
- <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
- <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
- <link href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap)" rel="stylesheet">
+ <script src="https://cdn.tailwindcss.com"></script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+ 
+<script>
+ tailwind.config = {
+ theme: {
+ extend: {
+ colors: {
+ slateBase: '#1A1E24',
+ slateDeep: '#12151A',
+ slateCard: '#222730',
+ slateLight: '#2A303B',
+ borderCopper: 'rgba(200, 125, 85, 0.35)',
+ sand: '#EAE4DC',
+ mutedSand: '#B5ADA3',
+ copper: '#C87D55',
+ copperLight: '#DFA07E',
+ copperDark: '#9A5A38',
+ },
+ fontFamily: {
+ display: ['Cormorant Garamond', 'serif'],
+ sans: ['Plus Jakarta Sans', 'sans-serif'],
+ mono: ['JetBrains Mono', 'monospace'],
+ }
+ }
+ }
+ }
+</script>
 
  <style>
  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
  html, body {
    margin: 0; padding: 0; height: 100dvh; width: 100%;
    background-color: #1A1E24; color: #EAE4DC;
-   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+   font-family: 'Plus Jakarta Sans', sans-serif;
    overflow: hidden; user-select: none;
-   display: flex; flex-direction: column;
  }
- textarea, input { user-select: text; color: #EAE4DC; }
- a { color: #DFA07E; }
-
- .hidden { display: none !important; }
-
- #topBar {
-   height: 56px; padding: 0 16px;
-   background: #12151A; border-bottom: 1px solid rgba(200, 125, 85, 0.35);
-   display: flex; align-items: center; justify-content: space-between;
-   flex-shrink: 0; z-index: 30;
- }
- #screenViewport {
-   flex: 1; width: 100%; max-width: 672px; margin: 0 auto;
-   padding: 16px; display: flex; flex-direction: column;
-   overflow: hidden; min-height: 0;
- }
- #bottomBar {
-   width: 100%; max-width: 672px; margin: 0 auto;
-   padding: 8px 16px 20px; background: #1A1E24;
-   flex-shrink: 0; z-index: 30;
- }
-
+ textarea, input, pre { user-select: text; }
  .archive-surface {
    position: relative;
    background: linear-gradient(165deg, #242A33 0%, #181C22 55%, #1E222A 100%);
    border: 1px solid rgba(200, 125, 85, 0.42);
-   border-radius: 16px;
    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(234, 228, 220, 0.12);
  }
- .logo-learn { color: #EAE4DC; letter-spacing: 0.01em; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; }
- .logo-two { color: #C87D55; font-style: italic; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; }
-
+ .archive-surface::before {
+   content: ""; position: absolute; inset: 0; border-radius: inherit;
+   background: radial-gradient(circle at 50% 10%, rgba(200, 125, 85, 0.14), transparent 62%);
+   pointer-events: none;
+ }
+ .logo-learn { color: #EAE4DC; letter-spacing: 0.01em; }
+ .logo-two { color: #C87D55; font-style: italic; }
  .btn-next {
    background: linear-gradient(135deg, #C87D55 0%, #B36841 100%);
-   color: #12151A; border: 1px solid #DFA07E; border-radius: 12px;
+   color: #12151A; border: 1px solid #DFA07E;
    box-shadow: 0 4px 0 #703E23, 0 10px 24px rgba(200, 125, 85, 0.28);
-   font-weight: 800; text-transform: uppercase; cursor: pointer;
    transition: transform 0.1s ease, filter 0.12s ease;
  }
  .btn-next:hover { filter: brightness(1.06); }
  .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #703E23; }
-
  .btn-hand {
    background: linear-gradient(180deg, #2B313C 0%, #1F242C 100%);
-   color: #EAE4DC; border: 1px solid #C87D55; border-radius: 12px;
+   color: #EAE4DC; border: 1px solid #C87D55;
    box-shadow: 0 3px 0 #101318, 0 6px 16px rgba(0, 0, 0, 0.35);
-   cursor: pointer;
  }
  .btn-break {
    background: linear-gradient(180deg, #222730 0%, #171B21 100%);
-   color: #EAE4DC; border: 1px solid rgba(200, 125, 85, 0.38); border-radius: 10px;
-   box-shadow: 0 3px 0 #0F1216; cursor: pointer;
+   color: #EAE4DC; border: 1px solid rgba(200, 125, 85, 0.38);
+   box-shadow: 0 3px 0 #0F1216;
  }
-
- .vip-overlay {
-   position: fixed; inset: 0; z-index: 9999;
-   background: rgba(12, 15, 20, 0.97);
-   backdrop-filter: blur(8px);
-   display: flex; align-items: center; justify-content: center;
-   padding: 18px; overflow-y: auto;
- }
- .vip-card {
-   width: 100%; max-width: 520px; max-height: 90dvh;
-   overflow-y: auto; padding: 24px;
-   display: flex; flex-direction: column; gap: 16px;
- }
- .vip-heading {
-   color: #C87D55; font-size: 14px; font-weight: 800;
-   letter-spacing: 0.04em; text-transform: uppercase;
-   border-bottom: 1px solid rgba(200, 125, 85, 0.35); padding-bottom: 10px;
-   line-height: 1.45;
- }
- .vip-label {
-   color: #DFA07E; font-size: 11px; font-weight: 800;
-   letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;
- }
- .vip-title { color: #EAE4DC; font-size: 19px; font-weight: 800; line-height: 1.3; }
- .vip-summary { color: #EAE4DC; font-size: 14px; font-weight: 600; line-height: 1.55; margin: 0; }
- .vip-free {
-   color: #DFA07E; font-size: 14px; font-weight: 700; line-height: 1.5; margin: 0;
-   border-top: 1px solid rgba(200, 125, 85, 0.35); padding-top: 12px;
- }
- .vip-greeting { color: #B5ADA3; font-size: 14px; font-weight: 600; line-height: 1.55; margin: 0; }
-
- .modal-backdrop {
-   position: fixed; inset: 0; z-index: 60;
-   background: rgba(0, 0, 0, 0.82); backdrop-filter: blur(4px);
-   display: flex; align-items: center; justify-content: center; padding: 18px;
- }
-
  @keyframes screenIn {
    from { opacity: 0; transform: translateY(8px); }
    to { opacity: 1; transform: translateY(0); }
  }
+ @keyframes logoPulse {
+   0%, 100% {
+     transform: scale(1);
+     box-shadow: 0 0 0 0 rgba(200, 125, 85, 0.45), 0 0 28px rgba(200, 125, 85, 0.22);
+   }
+   50% {
+     transform: scale(1.08);
+     box-shadow: 0 0 0 18px rgba(200, 125, 85, 0), 0 0 42px rgba(200, 125, 85, 0.5);
+   }
+ }
  .screen-animate { animation: screenIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+ .logo-pulse { animation: logoPulse 1.5s ease-in-out infinite; }
  .card-scroll::-webkit-scrollbar { width: 4px; }
  .card-scroll::-webkit-scrollbar-track { background: transparent; }
  .card-scroll::-webkit-scrollbar-thumb { background: rgba(200, 125, 85, 0.38); border-radius: 4px; }
  </style>
 </head>
-<body>
+<body class="flex flex-col h-[100dvh] w-full bg-slateBase text-sand">
 
- <header id="topBar" class="hidden">
-   <button onclick="prevScreen()" class="btn-break" style="height:40px;padding:0 12px;font-size:12px;font-weight:700;">
-     <span style="color:#C87D55;">←</span> <span>TILLBAKA</span>
+ <header id="topBar" class="hidden shrink-0 h-14 px-4 sm:px-6 border-b border-borderCopper bg-slateDeep flex items-center justify-between z-30">
+   <button onclick="prevScreen()" class="h-10 px-3 rounded-lg bg-slateCard border border-borderCopper flex items-center gap-1.5 text-sand font-mono text-xs font-bold cursor-pointer">
+     <span class="text-base leading-none text-copper">←</span><span>TILLBAKA</span>
    </button>
-   <div style="text-align:center;">
-     <div id="topPhaseTag" style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#C87D55;text-transform:uppercase;">DEL 1</div>
-     <div id="topStepCounter" style="font-size:10px;color:#B5ADA3;">LEKTION 01</div>
+   <div class="text-center">
+     <div id="topPhaseTag" class="font-mono text-[11px] font-bold tracking-widest text-copper uppercase">DEL 1</div>
+     <div id="topStepCounter" class="font-mono text-[10px] text-mutedSand">LEKTION 01</div>
    </div>
-   <div style="display:flex;gap:6px;">
-     <button onclick="openContactModal()" class="btn-break" style="height:40px;padding:0 10px;font-size:12px;font-weight:700;">✉</button>
-     <button onclick="openIndexModal()" class="btn-break" style="height:40px;padding:0 12px;font-size:11px;font-weight:700;color:#DFA07E;text-transform:uppercase;">SCHEMA</button>
+   <div class="flex items-center gap-1.5">
+     <button onclick="openContactModal()" class="h-10 px-2.5 rounded-lg bg-slateCard border border-borderCopper font-mono text-[11px] font-bold text-sand cursor-pointer">✉</button>
+     <button onclick="openIndexModal()" class="h-10 px-3 rounded-lg bg-slateCard border border-borderCopper font-mono text-[11px] font-bold text-copperLight uppercase cursor-pointer">SCHEMA</button>
    </div>
  </header>
 
- <main id="screenViewport"></main>
+ <main id="screenViewport" class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col justify-between overflow-hidden"></main>
 
- <footer id="bottomBar">
-   <button id="primaryActionBtn" onclick="nextScreen()" class="btn-next" style="width:100%;height:56px;font-size:14px;letter-spacing:0.04em;display:flex;align-items:center;justify-content:center;">
+ <footer id="bottomBar" class="shrink-0 w-full max-w-2xl mx-auto px-4 sm:px-6 pb-5 pt-2 bg-slateBase z-30">
+   <button id="primaryActionBtn" onclick="nextScreen()" class="btn-next w-full h-14 sm:h-16 rounded-xl font-sans font-extrabold text-sm sm:text-base tracking-wide uppercase flex items-center justify-center gap-3 cursor-pointer">
      <span id="primaryBtnLabel">NÄSTA STEG — STARTA GUIDEN →</span>
    </button>
  </footer>
 
- <!-- ENGÅNGSPOPUP I HELSKÄRM (VISAS ENDAST FÖRSTA GÅNGEN EFTER GENERERING) -->
- <div id="firstTimeVipOverlay" class="vip-overlay hidden" style="display:none;" role="dialog" aria-modal="true">
-   <div class="archive-surface vip-card screen-animate">
-     <div class="vip-heading">
-       GRATTIS DIN STUDIEPLAN MED FÄRDIGA LÄNKAR TILL UTBILDNINGSMATERIAL LADDAS NER JUST NU!
+ <!-- LADDNINGSSKÄRM MED PUMPANDE LOGGA -->
+ <div id="planLoadingModal" class="hidden fixed inset-0 z-50 bg-slateDeep/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center screen-animate">
+   <div class="logo-pulse w-28 h-28 rounded-full border-2 border-copper bg-slateCard flex flex-col items-center justify-center mb-6">
+     <span class="font-display font-bold text-4xl tracking-wider text-copperLight leading-none">CCA</span>
+     <span class="font-mono text-[8px] tracking-widest text-mutedSand uppercase mt-1">ARCHIVES</span>
+   </div>
+   <h2 class="font-display font-bold text-2xl sm:text-3xl text-sand tracking-wide">
+     Bygger din studieplan...
+   </h2>
+   <p class="text-mutedSand text-xs sm:text-sm font-semibold mt-2 max-w-xs leading-relaxed">
+     Ansluter till din studiearkitekt och skapar en personlig plan i 4 steg.
+   </p>
+ </div>
+
+ <!-- HELSKÄRMSLÄGE FÖR STUDIEPLAN & PERSONLIG HÄLSNING -->
+ <div id="planFullscreenModal" class="hidden fixed inset-0 z-50 bg-slateDeep p-2.5 sm:p-4 flex flex-col h-[100dvh] w-full screen-animate">
+   <div class="flex-1 w-full max-w-2xl mx-auto rounded-2xl border-2 border-copper bg-slateBase shadow-[0_0_24px_rgba(200,125,85,0.22)] flex flex-col overflow-hidden">
+
+     <!-- Övre rad med rubrik + hälsning -->
+     <div class="shrink-0 p-4 sm:p-5 pb-3 border-b border-borderCopper text-center space-y-2 relative">
+       <button onclick="closePlanFullscreen()" class="absolute top-3 right-3 h-8 px-2.5 rounded-lg bg-slateDeep border border-borderCopper font-mono text-[11px] font-bold text-sand uppercase cursor-pointer">✕</button>
+
+       <h2 id="fullscreenTitle" class="font-display font-bold text-xl sm:text-2xl tracking-wide text-copperLight uppercase pt-1 pr-6 leading-tight">
+         GRATTIS! DIN STUDIEPLAN LADDAS NU NER.
+       </h2>
+
+       <div class="space-y-1">
+         <p id="fullscreenGreetingSv" class="text-sand text-xs sm:text-sm font-bold leading-snug"></p>
+         <p id="fullscreenGreetingEn" class="text-mutedSand text-[11px] sm:text-xs font-semibold leading-snug"></p>
+       </div>
      </div>
 
-     <div>
-       <div class="vip-label">TITEL</div>
-       <div id="vipPlanTitle" class="vip-title"></div>
+     <!-- Förhandsvisning av studieplanen -->
+     <div class="flex-1 p-3 sm:p-4 flex flex-col overflow-hidden">
+       <div class="flex-1 rounded-xl bg-slateDeep border border-borderCopper p-3.5 sm:p-5 overflow-y-auto card-scroll">
+         <pre id="fullscreenPlanText" class="whitespace-pre-wrap text-sand text-xs sm:text-sm font-sans leading-relaxed"></pre>
+       </div>
      </div>
 
-     <div>
-       <div class="vip-label">SAMMANFATTNING</div>
-       <p id="vipPlanSummary" class="vip-summary"></p>
+     <!-- Bottenknappar -->
+     <div class="shrink-0 p-3 sm:p-4 pt-0 space-y-2">
+       <div class="flex gap-2">
+         <button onclick="downloadGeneratedPlan()" class="btn-break flex-1 h-11 rounded-xl font-sans text-xs font-extrabold uppercase cursor-pointer">⬇ LADDA NER IGEN</button>
+         <button onclick="copyGeneratedPlan()" class="btn-break flex-1 h-11 rounded-xl font-sans text-xs font-extrabold uppercase cursor-pointer">📋 KOPIERA PLAN</button>
+       </div>
+       <button onclick="continueToNextStep()" class="btn-next w-full h-12 rounded-xl font-sans text-xs sm:text-sm font-extrabold uppercase cursor-pointer">
+         NÄSTA STEG — SÅ STUDERAR DU →
+       </button>
      </div>
 
-     <p class="vip-free">
-       och dessutom kan du fortsätta generera studieplaner om o h om igen helt gratis.
-     </p>
-
-     <p class="vip-greeting">
-       Vi hoppas att du mår bra där du är. Kämpa hårt med dina studier har du frågor hör av dej till
-       <a href="mailto:coreclarity.arc@gmail.com" style="font-weight:700;text-decoration:underline;">coreclarity.arc@gmail.com</a>
-     </p>
-
-     <button onclick="dismissFirstTimeVipOverlay()" class="btn-next" style="width:100%;height:52px;font-size:14px;letter-spacing:0.04em;margin-top:4px;">
-       Gå vidare →
-     </button>
    </div>
  </div>
 
  <!-- MODALER -->
- <div id="explainModal" class="modal-backdrop hidden">
-   <div class="archive-surface screen-animate" style="width:100%;max-width:440px;padding:22px;border-left:4px solid #C87D55;display:flex;flex-direction:column;gap:14px;">
-     <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;color:#C87D55;text-transform:uppercase;border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:8px;">✋ LÄRARENS FÖRKLARING</div>
-     <p id="explainModalTextSv" style="color:#EAE4DC;font-size:15px;font-weight:700;margin:0;line-height:1.45;"></p>
-     <div style="height:1px;width:48px;background:rgba(200,125,85,0.4);"></div>
-     <p id="explainModalTextEn" style="color:#B5ADA3;font-size:13px;font-weight:600;margin:0;line-height:1.45;"></p>
-     <button onclick="closeExplainModal()" class="btn-next" style="width:100%;height:46px;font-size:12px;">✓ JAG FÖRSTÅR</button>
+ <div id="explainModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
+   <div class="archive-surface w-full max-w-md rounded-2xl p-6 border-l-4 border-l-copper space-y-4 screen-animate">
+     <div class="font-mono text-xs font-extrabold tracking-widest text-copper uppercase border-b border-borderCopper pb-2">✋ LÄRARENS FÖRKLARING</div>
+     <p id="explainModalTextSv" class="text-sand text-base font-bold leading-snug"></p>
+     <div class="h-px w-12 bg-copper/40"></div>
+     <p id="explainModalTextEn" class="text-mutedSand text-sm font-semibold leading-snug"></p>
+     <button onclick="closeExplainModal()" class="btn-next w-full h-12 rounded-xl font-sans text-xs font-extrabold uppercase cursor-pointer">✓ JAG FÖRSTÅR</button>
    </div>
  </div>
 
- <div id="insightModal" class="modal-backdrop hidden">
-   <div class="archive-surface screen-animate" style="width:100%;max-width:440px;padding:22px;border-left:4px solid #DFA07E;display:flex;flex-direction:column;gap:14px;">
-     <div id="insightModalHeader" style="font-size:12px;font-weight:800;letter-spacing:0.08em;color:#DFA07E;text-transform:uppercase;border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:8px;">☕ RAST & PEPP</div>
-     <p id="insightModalTextSv" style="color:#EAE4DC;font-size:15px;font-weight:800;margin:0;line-height:1.45;"></p>
-     <div style="height:1px;width:48px;background:rgba(200,125,85,0.4);"></div>
-     <p id="insightModalTextEn" style="color:#DFA07E;font-size:13px;font-weight:700;margin:0;line-height:1.45;"></p>
-     <button onclick="closeInsightModal()" class="btn-break" style="width:100%;height:46px;font-size:12px;font-weight:800;">☕ FORTSÄTT LEKTIONEN →</button>
+ <div id="insightModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
+   <div class="archive-surface w-full max-w-md rounded-2xl p-6 border-l-4 border-l-copperLight space-y-4 screen-animate">
+     <div id="insightModalHeader" class="font-mono text-xs font-extrabold tracking-widest text-copperLight uppercase border-b border-borderCopper pb-2">☕ RAST & PEPP</div>
+     <p id="insightModalTextSv" class="text-sand text-base font-extrabold leading-snug"></p>
+     <div class="h-px w-12 bg-copper/40"></div>
+     <p id="insightModalTextEn" class="text-copperLight text-sm font-bold leading-snug"></p>
+     <button onclick="closeInsightModal()" class="btn-break w-full h-12 rounded-xl font-sans text-xs font-extrabold uppercase cursor-pointer">☕ FORTSÄTT LEKTIONEN →</button>
    </div>
  </div>
 
- <div id="contactModal" class="modal-backdrop hidden">
-   <div class="archive-surface screen-animate" style="width:100%;max-width:440px;padding:20px;border-left:4px solid #C87D55;display:flex;flex-direction:column;gap:12px;">
-     <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:8px;">
-       <span style="font-size:12px;font-weight:800;color:#C87D55;text-transform:uppercase;">✉ KONTAKT // CORE CLARITY ARCHIVES</span>
-       <button onclick="closeContactModal()" class="btn-break" style="padding:4px 10px;font-size:12px;font-weight:700;">✕</button>
+ <div id="contactModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+   <div class="archive-surface w-full max-w-md rounded-2xl p-5 border-l-4 border-l-copper space-y-3 screen-animate">
+     <div class="flex items-center justify-between border-b border-borderCopper pb-2">
+       <span class="font-mono text-xs font-extrabold text-copper uppercase">✉ KONTAKT // CORE CLARITY ARCHIVES</span>
+       <button onclick="closeContactModal()" class="px-2 py-1 rounded bg-slateLight text-sand font-mono text-xs font-bold cursor-pointer">✕</button>
      </div>
-     <input id="contactName" type="text" placeholder="Ditt namn..." style="width:100%;border-radius:8px;background:#12151A;border:1px solid rgba(200,125,85,0.35);padding:10px;font-size:14px;outline:none;" />
-     <textarea id="contactMessage" rows="4" placeholder="Skriv ditt meddelande..." style="width:100%;border-radius:8px;background:#12151A;border:1px solid rgba(200,125,85,0.35);padding:10px;font-size:14px;outline:none;resize:none;"></textarea>
-     <button onclick="sendContactForm()" class="btn-next" style="width:100%;padding:12px;font-size:12px;">SKICKA MEDDELANDE →</button>
-     <div style="text-align:center;font-size:11px;color:#B5ADA3;">coreclarity.arc@gmail.com</div>
+     <input id="contactName" type="text" placeholder="Ditt namn..." class="w-full rounded-lg bg-slateDeep border border-borderCopper p-2.5 text-sand text-sm outline-none" />
+     <textarea id="contactMessage" rows="4" placeholder="Skriv ditt meddelande..." class="w-full rounded-lg bg-slateDeep border border-borderCopper p-2.5 text-sand text-sm outline-none resize-none"></textarea>
+     <button onclick="sendContactForm()" class="btn-next w-full py-3 rounded-xl font-sans text-xs font-extrabold uppercase cursor-pointer">SKICKA MEDDELANDE →</button>
+     <div class="text-center font-mono text-[10px] text-mutedSand">coreclarity.arc@gmail.com</div>
    </div>
  </div>
 
- <div id="indexModal" class="modal-backdrop hidden">
-   <div class="archive-surface screen-animate" style="width:100%;max-width:500px;max-height:85dvh;padding:20px;display:flex;flex-direction:column;">
-     <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:10px;margin-bottom:12px;">
-       <span style="font-size:12px;font-weight:800;color:#C87D55;text-transform:uppercase;">LEKTIONSSCHEMA</span>
-       <button onclick="closeIndexModal()" class="btn-break" style="padding:4px 10px;font-size:12px;font-weight:700;">✕</button>
+ <div id="indexModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+   <div class="archive-surface w-full max-w-lg max-h-[85dvh] rounded-2xl p-5 flex flex-col border border-borderCopper screen-animate">
+     <div class="flex items-center justify-between border-b border-borderCopper pb-3 mb-3 shrink-0">
+       <span class="font-mono text-xs font-extrabold text-copper uppercase">LEKTIONSSCHEMA</span>
+       <button onclick="closeIndexModal()" class="px-2.5 py-1 rounded bg-slateLight text-sand font-mono text-xs font-bold cursor-pointer">✕</button>
      </div>
-     <div id="indexList" class="card-scroll" style="overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+     <div id="indexList" class="overflow-y-auto space-y-1.5 pr-1 card-scroll"></div>
    </div>
  </div>
 
  <script>
- const VIP_STORAGE_KEY = 'l2l_vip_popup_seen_v1';
+ const DAILY_LIMIT = 2;
+
+ const PERSONAL_GREETINGS = [
+   {
+     sv: "Här är din personliga studieplan! Ta ett djupt andetag, lita på processen och ta ett litet steg i taget — du klarar det här.",
+     en: "Here is your personal study plan! Take a deep breath, trust the process, and take it one small step at a time — you've got this."
+   },
+   {
+     sv: "Snyggt jobbat att du tog första steget! Det viktigaste är inte hur fort det går, utan att du faktiskt bygger din kunskap bit för bit.",
+     en: "Great job taking the first step! What matters isn't speed, it's building your understanding piece by piece."
+   },
+   {
+     sv: "Varsågod — nu har du en tydlig karta framför dig. Penna, block, fokus. Vi tror på dig!",
+     en: "Here you go — you now have a clear roadmap in front of you. Pen, notebook, focus. We believe in you!"
+   }
+ ];
 
  const PEPP_MESSAGES = [
    { tag: "☕ RAST 01 // SJÄLVTILLIT", sv: "Sluta tvivla på dig själv – du kan mer än du tror. Varje mästare började exakt där du sitter just nu.", en: "Stop doubting yourself — you are capable of more than you think." },
    { tag: "☕ RAST 02 // DITT VÄRDE", sv: "Att du investerar den här stunden i dig själv bevisar att du tar din framtid på allvar.", en: "Investing this moment in yourself proves you take your future seriously." },
    { tag: "☕ RAST 03 // FOKUS", sv: "Ta ditt liv i dina egna händer – steg för steg, sida för sida.", en: "Take your life into your own hands — step by step, page by page." }
  ];
+
+ const STUDY_PLAN_PROMPT = `Agera som en pedagogisk lärare och studiearkitekt för CORE CLARITY ARCHIVES — LEARN 2 LEARN.
+Skapa en tydlig, tvåspråkig (Svenska + Engelska) studieplan uppdelad i 4 delar (Del 1: Grunden, Del 2: Byggstenarna, Del 3: Fördjupning, Del 4: Praktik & Mästerskap) med 3 konkreta delmoment och 2 gratis YouTube-sökförslag per del.
+HÄR ÄR KUNDENS SLUTMÅL: `;
 
  const SCREENS = [
    {
@@ -264,8 +283,8 @@
      stepCode: 'LEKTION 03 // AI-STUDIEPLAN',
      title: 'STEG 3 — HÄMTA DIN PERSONLIGA STUDIEPLAN',
      enSub: 'STEP 3 — GENERATE YOUR STUDY PLAN',
-     explainSv: 'Skriv in ditt mål här och tryck på knappen så skapar vår server din studieplan direkt på skärmen!',
-     explainEn: 'Enter your goal and press the button to generate your study plan right here on the screen!',
+     explainSv: 'Skriv in ditt mål här och tryck på knappen så skapas och laddas din studieplan ner automatiskt. Du kan skapa upp till 2 studieplaner per dygn (återställs vid midnatt).',
+     explainEn: 'Enter your goal and press the button to automatically generate and download your study plan. You can create up to 2 study plans per day (resets at midnight).',
      peppIdx: 2,
      btnLabel: 'NÄSTA STEG — SÅ STUDERAR DU →'
    },
@@ -286,185 +305,33 @@
 
  let currentIndex = 0;
  let userGoalInput = '';
- let latestPlanData = null;
+ let lastGeneratedPlan = '';
 
- function escapeHtml(str = '') {
-   return String(str)
-     .replace(/&/g, '&amp;')
-     .replace(/</g, '&lt;')
-     .replace(/>/g, '&gt;')
-     .replace(/"/g, '&quot;');
+ function getTodayKey() {
+   return new Date().toISOString().slice(0, 10);
  }
 
- function safeUrl(url = '') {
+ function getUsageCount() {
    try {
-     const parsed = new URL(url);
-     if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-       return parsed.href;
-     }
-   } catch (_) {}
-   return '#';
- }
-
- function renderPlanInBox(data) {
-   const resultText = document.getElementById('planResultText');
-   if (!resultText || !data) return;
-
-   const parts = Array.isArray(data.parts) ? data.parts : [];
-   const html = `
-     <div style="display:flex;flex-direction:column;gap:12px;">
-       <div style="border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:8px;">
-         <div style="font-size:11px;color:#C87D55;text-transform:uppercase;font-weight:800;">${escapeHtml(data.shortTitle || '')}</div>
-         <p style="font-size:12px;color:#B5ADA3;margin:4px 0 0;">${escapeHtml(data.shortSummary || '')}</p>
-       </div>
-       ${parts.map((part) => `
-         <div style="border-bottom:1px solid rgba(200,125,85,0.2);padding-bottom:10px;">
-           <div style="font-size:12px;font-weight:800;color:#DFA07E;">${escapeHtml(part.titleSv)} <span style="color:#B5ADA3;font-weight:500;">/ ${escapeHtml(part.titleEn)}</span></div>
-           <ul style="margin:6px 0;padding-left:18px;color:#EAE4DC;font-size:12px;">
-             ${(part.milestones || []).map((m) => `<li style="margin-bottom:4px;">${escapeHtml(m)}</li>`).join('')}
-           </ul>
-           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
-             ${(part.links || []).map((lnk) => `
-               <a href="${escapeHtml(safeUrl(lnk.url))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:6px 10px;border-radius:8px;background:#2A303B;border:1px solid rgba(200,125,85,0.4);color:#DFA07E;font-size:11px;font-weight:700;text-decoration:none;">
-                 ↗ ${escapeHtml(lnk.label)}
-               </a>
-             `).join('')}
-           </div>
-         </div>
-       `).join('')}
-     </div>
-   `;
-   resultText.innerHTML = html;
- }
-
- function buildDownloadableHtml(data) {
-   const parts = Array.isArray(data.parts) ? data.parts : [];
-   const bonus = Array.isArray(data.bonusPlatforms) ? data.bonusPlatforms : [];
-   const titleText = escapeHtml(data.shortTitle || `Studieplan: ${data.goal || ''}`);
-   const summaryText = escapeHtml(data.shortSummary || '');
-   const goalText = escapeHtml(data.goal || '');
-
-   const partsHtml = parts.map((part) => `
-     <section class="part">
-       <h2>${escapeHtml(part.titleSv)} <span>/ ${escapeHtml(part.titleEn)}</span></h2>
-       <ol>
-         ${(part.milestones || []).map((m) => `<li>${escapeHtml(m)}</li>`).join('')}
-       </ol>
-       <div class="links">
-         ${(part.links || []).map((lnk) => `
-           <a href="${escapeHtml(safeUrl(lnk.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}</a>
-         `).join('')}
-       </div>
-     </section>
-   `).join('');
-
-   const bonusHtml = bonus.map((item) => `
-     <li>
-       <a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(item.name)}</strong></a>
-       <span> — ${escapeHtml(item.desc || '')}</span>
-     </li>
-   `).join('');
-
-   return `<!DOCTYPE html>
-<html lang="sv">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${titleText} — CORE CLARITY ARCHIVES</title>
-  <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #1A1E24; color: #EAE4DC; padding: 24px; line-height: 1.6; }
-    .wrap { max-width: 780px; margin: 0 auto; background: #222730; border: 1px solid rgba(200,125,85,0.45); border-radius: 16px; padding: 28px; }
-    .brand { font-size: 12px; letter-spacing: 0.14em; color: #C87D55; font-weight: 700; text-transform: uppercase; }
-    h1 { margin: 8px 0 10px; font-size: 28px; color: #EAE4DC; }
-    .goal { color: #DFA07E; font-weight: 600; margin-bottom: 12px; }
-    .summary { color: #B5ADA3; margin-bottom: 24px; }
-    .part { border-top: 1px solid rgba(200,125,85,0.3); padding: 18px 0; }
-    .part h2 { margin: 0 0 10px; font-size: 19px; color: #DFA07E; }
-    .part h2 span { font-size: 14px; color: #B5ADA3; font-weight: 500; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .links a { display: inline-block; padding: 8px 14px; border-radius: 8px; background: #12151A; border: 1px solid #C87D55; color: #DFA07E; text-decoration: none; font-size: 13px; font-weight: 600; }
-    .bonus { margin-top: 24px; border-top: 2px solid #C87D55; padding-top: 20px; }
-    .bonus h2 { margin: 0 0 10px; color: #C87D55; font-size: 20px; }
-    .bonus a { color: #DFA07E; }
-    .footer { margin-top: 28px; font-size: 12px; color: #B5ADA3; border-top: 1px solid rgba(200,125,85,0.25); padding-top: 14px; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="brand">CORE CLARITY ARCHIVES // LEARN 2 LEARN</div>
-    <h1>${titleText}</h1>
-    <div class="goal">Mål: ${goalText}</div>
-    <p class="summary">${summaryText}</p>
-    ${partsHtml}
-    <section class="bonus">
-      <h2>Bonus: Gratis utbildningsplattformar</h2>
-      <ul>${bonusHtml}</ul>
-    </section>
-    <div class="footer">Skapad med Learn 2 Learn • Frågor: coreclarity.arc@gmail.com</div>
-  </div>
-</body>
-</html>`;
- }
-
- function triggerPlanDownload(data) {
-   const htmlContent = buildDownloadableHtml(data);
-   const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-   const url = URL.createObjectURL(blob);
-   const slug = (data.shortTitle || 'studieplan')
-     .toLowerCase()
-     .replace(/[^a-z0-9åäö]+/gi, '-')
-     .replace(/^-|-$/g, '')
-     .slice(0, 40) || 'studieplan';
-
-   const link = document.createElement('a');
-   link.href = url;
-   link.download = `${slug}-learn2learn.html`;
-   document.body.appendChild(link);
-   link.click();
-   document.body.removeChild(link);
-   setTimeout(() => URL.revokeObjectURL(url), 1500);
- }
-
- function hasSeenFirstTimeVip() {
-   try {
-     return localStorage.getItem(VIP_STORAGE_KEY) === 'true';
-   } catch (_) {
-     return false;
+     const saved = JSON.parse(localStorage.getItem('cca_plan_usage') || '{}');
+     if (saved.date !== getTodayKey()) return 0;
+     return Number(saved.count || 0);
+   } catch {
+     return 0;
    }
  }
 
- function markFirstTimeVipSeen() {
-   try {
-     localStorage.setItem(VIP_STORAGE_KEY, 'true');
-   } catch (_) {}
- }
-
- function showFirstTimeVipOverlay(data) {
-   const overlay = document.getElementById('firstTimeVipOverlay');
-   const titleEl = document.getElementById('vipPlanTitle');
-   const summaryEl = document.getElementById('vipPlanSummary');
-   if (!overlay) return;
-
-   if (titleEl) titleEl.textContent = data.shortTitle || `Studieplan: ${data.goal || ''}`;
-   if (summaryEl) summaryEl.textContent = data.shortSummary || '';
-   overlay.classList.remove('hidden');
-   overlay.style.display = 'flex';
- }
-
- function dismissFirstTimeVipOverlay() {
-   markFirstTimeVipSeen();
-   const overlay = document.getElementById('firstTimeVipOverlay');
-   if (overlay) {
-     overlay.style.display = 'none';
-     overlay.classList.add('hidden');
-     overlay.remove();
-   }
+ function incrementUsageCount() {
+   const count = getUsageCount() + 1;
+   localStorage.setItem('cca_plan_usage', JSON.stringify({ date: getTodayKey(), count }));
+   return count;
  }
 
  function renderScreen() {
    const s = SCREENS[currentIndex];
    const viewport = document.getElementById('screenViewport');
    const topBar = document.getElementById('topBar');
+   const bottomBar = document.getElementById('bottomBar');
    const primaryLabel = document.getElementById('primaryBtnLabel');
 
    if (s.type === 'cover') {
@@ -474,125 +341,299 @@
      document.getElementById('topPhaseTag').textContent = s.phaseTag;
      document.getElementById('topStepCounter').textContent = `LEKTION ${String(currentIndex).padStart(2, '0')} / ${SCREENS.length - 1}`;
    }
+
+   if (s.type === 'stepDecode') {
+     bottomBar.classList.add('hidden');
+   } else {
+     bottomBar.classList.remove('hidden');
+   }
+
    primaryLabel.textContent = s.btnLabel || 'NÄSTA STEG →';
 
    if (s.type === 'cover') {
      viewport.innerHTML = `
-       <div class="archive-surface card-scroll screen-animate" style="flex:1;padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;">
-         <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:10px;">
-           <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#C87D55;text-transform:uppercase;">CORE CLARITY ARCHIVES</span>
-           <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#DFA07E;text-transform:uppercase;">VOLYM 01 // GUIDE</span>
+       <div class="archive-surface flex-1 rounded-2xl p-6 sm:p-10 flex flex-col justify-between overflow-y-auto card-scroll screen-animate">
+         <div class="flex items-center justify-between border-b border-borderCopper pb-3">
+           <span class="font-mono text-[11px] font-bold tracking-widest text-copper uppercase">CORE CLARITY ARCHIVES</span>
+           <span class="font-mono text-[11px] font-bold tracking-widest text-copperLight uppercase">VOLYM 01 // GUIDE</span>
          </div>
-         <div style="margin:auto 0;padding:16px 0;display:flex;flex-direction:column;gap:14px;">
-           <h1 style="margin:0;font-size:52px;line-height:1;">
-             <span class="logo-learn">Learn</span><span class="logo-two" style="margin:0 2px;">2</span><span class="logo-learn">Learn</span>
+         <div class="my-auto py-4 space-y-5">
+           <h1 class="font-display font-bold text-5xl sm:text-7xl leading-none">
+             <span class="logo-learn">Learn</span><span class="logo-two mx-0.5">2</span><span class="logo-learn">Learn</span>
            </h1>
-           <div style="height:2px;width:64px;background:#C87D55;border-radius:999px;"></div>
-           <p style="margin:0;color:#EAE4DC;font-size:17px;font-weight:700;line-height:1.4;">
+           <div class="h-0.5 w-16 bg-copper rounded-full"></div>
+           <p class="text-sand text-base sm:text-xl font-bold leading-snug">
              En enkel steg-för-steg-guide med inbyggd AI-studieplan. Lär dig vilket nytt ämne som helst från grunden.
            </p>
-           <p style="margin:0;color:#B5ADA3;font-size:14px;font-weight:600;line-height:1.4;">
+           <p class="text-mutedSand text-sm sm:text-base font-semibold leading-snug">
              A simple step-by-step guide with a built-in AI study plan generator. Master any new subject from scratch.
            </p>
          </div>
-         <div style="padding-top:10px;border-top:1px solid rgba(200,125,85,0.35);display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#B5ADA3;">
+         <div class="pt-3 border-t border-borderCopper flex items-center justify-between font-mono text-[10px] text-mutedSand">
            <span>© 2026 CORE CLARITY ARCHIVES</span>
-           <button onclick="openContactModal()" class="btn-break" style="padding:6px 12px;color:#DFA07E;font-weight:700;text-transform:uppercase;">✉ KONTAKT</button>
+           <button onclick="openContactModal()" class="btn-break px-3 py-1.5 rounded-lg text-copperLight font-bold uppercase cursor-pointer">✉ KONTAKT</button>
          </div>
        </div>
      `;
    } else if (s.type === 'step') {
      viewport.innerHTML = `
-       <div class="archive-surface card-scroll screen-animate" style="flex:1;padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;">
-         <div style="border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:10px;">
-           <div style="font-size:11px;font-weight:800;color:#C87D55;text-transform:uppercase;">${s.stepCode}</div>
-           <h2 style="margin:4px 0;color:#EAE4DC;font-size:20px;font-weight:800;">${s.title}</h2>
-           <div style="font-size:11px;font-weight:700;color:#DFA07E;">${s.enSub}</div>
+       <div class="archive-surface flex-1 rounded-2xl p-6 sm:p-8 flex flex-col justify-between overflow-y-auto card-scroll screen-animate">
+         <div class="space-y-1 border-b border-borderCopper pb-3">
+           <span class="font-mono text-xs font-extrabold text-copper uppercase">${s.stepCode}</span>
+           <h2 class="text-sand text-xl sm:text-2xl font-extrabold">${s.title}</h2>
+           <p class="font-mono text-xs font-bold text-copperLight">${s.enSub}</p>
          </div>
-         <div style="margin:auto 0;padding:16px 0;display:flex;flex-direction:column;gap:10px;">
-           <p style="margin:0;color:#EAE4DC;font-size:16px;font-weight:700;line-height:1.5;">${s.bodySv}</p>
-           <p style="margin:0;color:#B5ADA3;font-size:14px;font-weight:600;line-height:1.5;">${s.bodyEn}</p>
+         <div class="my-auto py-4 space-y-3">
+           <p class="text-sand text-base sm:text-lg font-bold leading-relaxed">${s.bodySv}</p>
+           <p class="text-mutedSand text-sm sm:text-base font-semibold leading-relaxed">${s.bodyEn}</p>
          </div>
-         <div style="padding-top:10px;border-top:1px solid rgba(200,125,85,0.35);display:flex;flex-direction:column;gap:8px;">
-           <button onclick="openExplainCurrent()" class="btn-hand" style="width:100%;padding:12px 14px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;">
-             <span>✋ Räck upp handen — Förklaring</span><span style="color:#C87D55;">VISA →</span>
+         <div class="pt-3 border-t border-borderCopper space-y-2">
+           <button onclick="openExplainCurrent()" class="btn-hand w-full py-3 px-4 rounded-xl text-xs font-extrabold flex justify-between cursor-pointer">
+             <span>✋ Räck upp handen — Förklaring</span><span class="text-copper">VISA →</span>
            </button>
-           <button onclick="openPeppModal(${s.peppIdx})" class="btn-break" style="width:100%;padding:12px 14px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;">
-             <span>☕ Ta rast — Pepp</span><span style="color:#DFA07E;">ÖPPNA →</span>
+           <button onclick="openPeppModal(${s.peppIdx})" class="btn-break w-full py-3 px-4 rounded-xl text-xs font-bold flex justify-between cursor-pointer">
+             <span>☕ Ta rast — Pepp</span><span class="text-copperLight">ÖPPNA →</span>
            </button>
          </div>
        </div>
      `;
    } else if (s.type === 'stepDecode') {
+     const used = getUsageCount();
+     const remaining = Math.max(0, DAILY_LIMIT - used);
+
      viewport.innerHTML = `
-       <div class="archive-surface card-scroll screen-animate" style="flex:1;padding:20px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;">
-         <div style="border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:10px;">
-           <div style="font-size:11px;font-weight:800;color:#C87D55;text-transform:uppercase;">${s.stepCode}</div>
-           <h2 style="margin:4px 0;color:#EAE4DC;font-size:19px;font-weight:800;">${s.title}</h2>
-           <div style="font-size:11px;font-weight:700;color:#DFA07E;">${s.enSub}</div>
+       <div class="archive-surface flex-1 rounded-2xl p-5 sm:p-8 flex flex-col justify-center gap-4 overflow-y-auto card-scroll screen-animate">
+         <div class="space-y-1">
+           <h2 class="text-sand text-lg sm:text-2xl font-extrabold leading-snug">${s.title}</h2>
+           <p class="font-mono text-xs font-bold text-copperLight">${s.enSub}</p>
          </div>
 
-         <div style="margin:auto 0;padding:12px 0;display:flex;flex-direction:column;gap:12px;">
-           <div style="background:#12151A;border:1px solid rgba(200,125,85,0.35);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;">
-             <label for="goalInput" style="font-size:11px;font-weight:800;color:#DFA07E;text-transform:uppercase;">
-               SKRIV DITT MÅL // TYPE YOUR GOAL:
-             </label>
-             <textarea id="goalInput" oninput="userGoalInput = this.value" rows="3" placeholder="T.ex. Jag vill förstå hur fotosyntesen fungerar..." style="width:100%;border-radius:8px;background:#222730;border:1px solid rgba(200,125,85,0.35);padding:10px;font-size:14px;font-weight:600;outline:none;resize:none;">${escapeHtml(userGoalInput)}</textarea>
-           </div>
+         <button onclick="openExplainCurrent()" class="btn-hand w-full py-2.5 px-4 rounded-xl text-xs font-extrabold flex justify-between cursor-pointer">
+           <span>✋ Räck upp handen — Förklaring</span><span class="text-copper">VISA →</span>
+         </button>
 
-           <button id="generatePlanBtn" onclick="activateOneClickMission()" class="btn-next" style="width:100%;padding:14px;font-size:13px;letter-spacing:0.04em;">
-             ⚡ SKAPA MIN STUDIEPLAN NU ⚡
-           </button>
-
-           <div id="planResultBox" class="${latestPlanData ? '' : 'hidden'}" style="background:#12151A;border:1px solid #C87D55;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;">
-             <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(200,125,85,0.35);padding-bottom:6px;">
-               <span style="font-size:11px;font-weight:800;color:#C87D55;text-transform:uppercase;">DIN STUDIEPLAN</span>
-               <button onclick="copyGeneratedPlan()" class="btn-break" style="padding:4px 10px;color:#DFA07E;font-size:10px;font-weight:700;text-transform:uppercase;">KOPIERA</button>
-             </div>
-             <div id="planResultText" class="card-scroll" style="color:#EAE4DC;font-size:12px;line-height:1.5;max-height:220px;overflow-y:auto;"></div>
-           </div>
+         <div class="bg-slateDeep/90 border border-borderCopper rounded-xl p-3.5 space-y-2">
+           <label for="goalInput" class="block font-mono text-[11px] font-extrabold text-copperLight uppercase">
+             SKRIV DITT MÅL // TYPE YOUR GOAL:
+           </label>
+           <textarea id="goalInput" oninput="userGoalInput = this.value" rows="3" placeholder="T.ex. Jag vill förstå hur fotosyntesen fungerar..." class="w-full rounded-lg bg-slateCard border border-borderCopper focus:border-copper p-2.5 text-sand text-sm font-semibold outline-none resize-none">${userGoalInput}</textarea>
          </div>
 
-         <div style="padding-top:10px;border-top:1px solid rgba(200,125,85,0.35);">
-           <button onclick="openExplainCurrent()" class="btn-hand" style="width:100%;padding:10px 14px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;">
-             <span>✋ Räck upp handen — Förklaring</span><span style="color:#C87D55;">VISA →</span>
-           </button>
-         </div>
+         <button id="generatePlanBtn" onclick="activateOneClickMission()" class="btn-next w-full py-4 px-4 rounded-xl font-sans text-sm font-extrabold tracking-wide uppercase cursor-pointer">
+           ⚡ SKAPA MIN STUDIEPLAN NU ⚡
+         </button>
+
+         <p class="text-center font-mono text-[10px] text-mutedSand">
+           Max <span class="text-copperLight font-bold">${DAILY_LIMIT}</span> studieplaner per dygn • Kvar idag: <span class="text-copperLight font-bold">${remaining}/${DAILY_LIMIT}</span> (återställs vid midnatt).
+         </p>
        </div>
      `;
-
-     if (latestPlanData) {
-       renderPlanInBox(latestPlanData);
-     }
    }
  }
 
- async function activateOneClickMission() {
-   const inputEl = document.getElementById('goalInput');
-   if (inputEl) userGoalInput = inputEl.value;
-   const trimmedGoal = userGoalInput.trim();
+ function showLoadingScreen() {
+   document.getElementById('planLoadingModal').classList.remove('hidden');
+ }
 
+ function hideLoadingScreen() {
+   document.getElementById('planLoadingModal').classList.add('hidden');
+ }
+
+ function openPlanFullscreen(planText, greetingIdx, customTitle) {
+   const modal = document.getElementById('planFullscreenModal');
+   const greeting = PERSONAL_GREETINGS[(greetingIdx ?? Math.floor(Math.random() * PERSONAL_GREETINGS.length)) % PERSONAL_GREETINGS.length];
+   document.getElementById('fullscreenTitle').textContent = customTitle || "GRATTIS! DIN STUDIEPLAN LADDAS NU NER.";
+   document.getElementById('fullscreenGreetingSv').textContent = greeting.sv;
+   document.getElementById('fullscreenGreetingEn').textContent = greeting.en;
+   if (typeof planText === 'string') {
+     document.getElementById('fullscreenPlanText').textContent = planText;
+   }
+   modal.classList.remove('hidden');
+ }
+
+ function closePlanFullscreen() {
+   document.getElementById('planFullscreenModal').classList.add('hidden');
+ }
+
+ function continueToNextStep() {
+   closePlanFullscreen();
+   nextScreen();
+ }
+
+ function escapeHtml(str) {
+   return String(str)
+     .replace(/&/g, "&amp;")
+     .replace(/</g, "&lt;")
+     .replace(/>/g, "&gt;")
+     .replace(/"/g, "&quot;")
+     .replace(/'/g, "&#039;");
+ }
+
+ function linkifyPlanText(rawText) {
+   const safe = escapeHtml(rawText);
+   return safe.replace(
+     /(https?:\/\/[^\s<]+)/g,
+     '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+   );
+ }
+
+ function downloadGeneratedPlan() {
+   const text = lastGeneratedPlan || document.getElementById('fullscreenPlanText')?.textContent || "";
+   if (!text) return;
+
+   const goalLabel = userGoalInput.trim() ? escapeHtml(userGoalInput.trim()) : "Min personliga studieplan";
+   const formattedPlan = linkifyPlanText(text);
+
+   const htmlContent = `<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studieplan — ${goalLabel} | CORE CLARITY ARCHIVES</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #1A1E24;
+      color: #EAE4DC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, #242A33 0%, #181C22 100%);
+      border: 1px solid rgba(200, 125, 85, 0.45);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .brand {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #C87D55;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      color: #EAE4DC;
+    }
+    .goal {
+      font-size: 14px;
+      color: #B5ADA3;
+      margin: 0 0 20px 0;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(200, 125, 85, 0.35);
+    }
+    .plan {
+      white-space: pre-wrap;
+      font-size: 15px;
+      color: #EAE4DC;
+      background: #12151A;
+      border: 1px solid rgba(200, 125, 85, 0.3);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .plan a {
+      color: #DFA07E;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(200, 125, 85, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #B5ADA3;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #C87D55 0%, #B36841 100%);
+      color: #12151A;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">CORE CLARITY ARCHIVES // LEARN 2 LEARN</div>
+    <h1>Din personliga studieplan</h1>
+    <p class="goal"><strong>Mål:</strong> ${goalLabel}</p>
+    <div class="plan">${formattedPlan}</div>
+    <div class="footer">
+      <span>© 2026 CORE CLARITY ARCHIVES • coreclarity.arc@gmail.com</span>
+      <a class="btn" href="https://core-clarity-archives.netlify.app/learn2learn.html" target="_blank" rel="noopener noreferrer">Öppna guiden igen →</a>
+    </div>
+  </div>
+</body>
+</html>`;
+
+   const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement("a");
+   a.href = url;
+   a.download = "Learn2Learn-Studieplan.html";
+   document.body.appendChild(a);
+   a.click();
+   document.body.removeChild(a);
+   setTimeout(() => URL.revokeObjectURL(url), 1000);
+ }
+
+ async function activateOneClickMission() {
+   const trimmedGoal = userGoalInput.trim();
    if (!trimmedGoal) {
      alert("Skriv in ditt mål i rutan först!");
+     const inputEl = document.getElementById('goalInput');
      if (inputEl) inputEl.focus();
      return;
    }
 
-   const btn = document.getElementById('generatePlanBtn');
-   const resultBox = document.getElementById('planResultBox');
-   const resultText = document.getElementById('planResultText');
+   // Skapa en säker nyckel för localStorage (fungerar med å, ä, ö)
+   const cacheKey = `cca_plan_cache_${encodeURIComponent(trimmedGoal.toLowerCase())}`;
+   const cachedPlan = localStorage.getItem(cacheKey);
 
-   if (btn) { btn.disabled = true; btn.textContent = "⏳ SKAPAR DIN STUDIEPLAN..."; }
-   if (resultBox && resultText) {
-     resultBox.classList.remove('hidden');
-     resultText.textContent = "Ansluter till din studiearkitekt...";
+   // Om planen redan finns sparad lokalt, visa den direkt utan API-anrop
+   if (cachedPlan) {
+     lastGeneratedPlan = cachedPlan;
+     openPlanFullscreen(lastGeneratedPlan);
+     return;
    }
+
+   if (getUsageCount() >= DAILY_LIMIT) {
+     openPlanFullscreen(
+       "Du har använt dagens 2 studieplaner. Nya platser öppnas automatiskt vid midnatt — välkommen tillbaka då!\n\nYou have used your 2 study plans for today. New spots open automatically at midnight — welcome back then!",
+       0,
+       "DAGENS KVOT ÄR UPPNÅDD (2/2)"
+     );
+     return;
+   }
+
+   const btn = document.getElementById('generatePlanBtn');
+   const fullPrompt = STUDY_PLAN_PROMPT + '"' + trimmedGoal + '"';
+
+   if (btn) btn.disabled = true;
+   showLoadingScreen();
 
    try {
      const res = await fetch("/.netlify/functions/generate-plan", {
        method: "POST",
        headers: { "Content-Type": "application/json" },
-       body: JSON.stringify({ goal: trimmedGoal })
+       body: JSON.stringify({ prompt: fullPrompt })
      });
 
      const data = await res.json();
@@ -600,27 +641,33 @@
        throw new Error(data?.error || "Något gick fel på servern.");
      }
 
-     latestPlanData = data;
-     renderPlanInBox(data);
+     lastGeneratedPlan = data.plan || "Inget svar mottogs.";
 
-     if (!hasSeenFirstTimeVip()) {
-       triggerPlanDownload(data);
-       showFirstTimeVipOverlay(data);
+     // Spara i localStorage för framtida snabbhämtning
+     try {
+       localStorage.setItem(cacheKey, lastGeneratedPlan);
+     } catch (e) {
+       console.warn("Kunde inte spara i localStorage:", e);
      }
+
+     incrementUsageCount();
+     hideLoadingScreen();
+     openPlanFullscreen(lastGeneratedPlan);
+     downloadGeneratedPlan();
+     renderScreen();
    } catch (err) {
-     if (resultText) {
-       resultText.textContent = "Kunde inte hämta studieplanen: " + err.message;
-     }
+     hideLoadingScreen();
+     openPlanFullscreen("Kunde inte hämta studieplanen: " + err.message, 0, "NÅGOT GICK FEL");
    } finally {
-     if (btn) { btn.disabled = false; btn.textContent = "⚡ SKAPA MIN STUDIEPLAN NU ⚡"; }
+     if (btn) btn.disabled = false;
    }
  }
 
  function copyGeneratedPlan() {
-   const plainText = document.getElementById('planResultText')?.innerText || "";
-   if (!plainText) return;
+   const text = document.getElementById('fullscreenPlanText')?.textContent || lastGeneratedPlan || "";
+   if (!text) return;
    if (navigator.clipboard && navigator.clipboard.writeText) {
-     navigator.clipboard.writeText(plainText).then(() => alert("Studieplanen är kopierad!"));
+     navigator.clipboard.writeText(text).then(() => alert("Studieplanen är kopierad!"));
    }
  }
 
@@ -655,24 +702,14 @@
  }
  function openIndexModal() {
    document.getElementById('indexList').innerHTML = SCREENS.map((scr, i) => `
-     <button onclick="jumpToScreen(${i})" style="width:100%;text-align:left;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;background:${i === currentIndex ? '#C87D55' : '#12151A'};color:${i === currentIndex ? '#12151A' : '#EAE4DC'};border:1px solid rgba(200,125,85,0.35);">
+     <button onclick="jumpToScreen(${i})" class="w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-bold flex justify-between border ${i === currentIndex ? 'bg-copper text-slateDeep border-copperLight' : 'bg-slateDeep text-sand border-borderCopper'}">
        <span>${String(i).padStart(2, '0')}. ${scr.title || 'START'}</span>
      </button>
    `).join('');
    document.getElementById('indexModal').classList.remove('hidden');
  }
  function closeIndexModal() { document.getElementById('indexModal').classList.add('hidden'); }
-
- window.onload = () => {
-   const overlay = document.getElementById('firstTimeVipOverlay');
-   if (hasSeenFirstTimeVip()) {
-     if (overlay) overlay.remove();
-   } else if (overlay) {
-     overlay.style.display = 'none';
-     overlay.classList.add('hidden');
-   }
-   renderScreen();
- };
+ window.onload = renderScreen;
  </script>
 </body>
 </html>
