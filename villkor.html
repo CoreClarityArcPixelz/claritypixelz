@@ -2,190 +2,264 @@
 <html lang="sv">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tjänstevillkor / Terms of Service — CORE CLARITY ARCHIVES</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tjänstevillkor / Terms of Service // CORE CLARITY ARCHIVES</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: #13161C;
-      color: #EFECE6;
-      font-family: 'Inter', sans-serif;
-      line-height: 1.65;
-      padding: 20px 16px 48px;
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+      background-color: #0F1216; color: #F0F4F8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
-      justify-content: center;
     }
-    .container {
+
+    .archive-surface {
+      width: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(165deg, #1C242D 0%, #151A21 100%);
+      border: 1px solid rgba(139, 148, 149, 0.35);
+      border-radius: 0;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(139, 148, 149, 0.25);
+    }
+
+    .brand-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #8B9495;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .logo-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .logo-box {
+      border: 1px solid #C9D1D9;
+      border-radius: 6px;
+      padding: 6px 16px;
+      background: #0F1216;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #F0F4F8;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Bookshelf shelf lines */
+    .logo-container::before,
+    .logo-container::after {
+      content: '';
+      position: absolute;
+      left: -15px;
+      right: -15px;
+      height: 1px;
+      background: rgba(88, 166, 255, 0.4);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .logo-container::before {
+      top: 35%;
+      box-shadow: 0 -3px 4px rgba(88, 166, 255, 0.1);
+    }
+
+    .logo-container::after {
+      bottom: 35%;
+      box-shadow: 0 3px 4px rgba(88, 166, 255, 0.1);
+    }
+
+    /* Content */
+    .content {
       width: 100%;
       max-width: 720px;
-      background: linear-gradient(165deg, #1C2027 0%, #15181F 100%);
-      border: 1px solid rgba(200, 125, 85, 0.45);
-      border-radius: 14px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      margin: 28px auto;
+      flex: 1;
+      line-height: 1.65;
     }
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(200, 125, 85, 0.3);
-      margin-bottom: 22px;
+
+    .back-row {
+      margin-bottom: 24px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .logo-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 9px;
-      border: 1.5px solid #C87D55;
-      border-radius: 6px;
-      background: #13161C;
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.06em;
-      color: #EFECE6;
-    }
-    .brand-name {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: #E5A078;
-      text-transform: uppercase;
-    }
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(200, 125, 85, 0.5);
-      background: #13161C;
-      color: #EFECE6;
-      text-decoration: none;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      transition: border-color 0.15s ease, transform 0.1s ease;
-    }
-    .back-btn:hover { border-color: #E5A078; }
-    .back-btn:active { transform: translateY(1px); }
+
     h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      color: #EFECE6;
-      margin-bottom: 16px;
-      letter-spacing: 0.02em;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #F0F4F8;
+      margin: 0 0 18px 0;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
     }
+
     h2 {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: #E5A078;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #58A6FF;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-top: 20px;
-      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+      margin: 22px 0 6px 0;
     }
+
     p {
-      font-size: 14.5px;
-      color: #D8D3C8;
-      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: #C9D1D9;
+      margin: 0 0 10px 0;
     }
+
     a.mail {
-      color: #E5A078;
+      color: #A5D6FF;
       text-decoration: underline;
     }
+
     .divider {
       height: 1px;
-      background: linear-gradient(90deg, transparent, #C87D55, transparent);
-      margin: 32px 0;
-      opacity: 0.6;
+      background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.5), transparent);
+      margin: 34px 0;
     }
-    .footer-note {
-      margin-top: 28px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(200, 125, 85, 0.25);
-      text-align: center;
+
+    /* Compact Footer */
+    footer {
+      border-top: 1px solid rgba(139, 148, 149, 0.25);
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-box {
+      display: inline-block;
+      border: 1px solid #58A6FF;
+      border-radius: 6px;
+      padding: 6px 12px;
+      background: rgba(88, 166, 255, 0.05);
+      color: #A5D6FF;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      transition: background 0.15s ease;
+    }
+
+    .footer-box:hover {
+      background: rgba(88, 166, 255, 0.15);
+    }
+
+    .contact-link {
+      color: #58A6FF !important;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="top-bar">
-      <div class="brand">
-        <div class="logo-box" aria-label="CCA Logo">
-          <span>CCA</span>
-          <svg width="13" height="16" viewBox="0 0 14 18" fill="none" stroke="#C87D55" stroke-width="1.5" stroke-linecap="round">
-            <line x1="5" y1="1" x2="2" y2="17" />
-            <line x1="11" y1="1" x2="8" y2="17" />
-            <line x1="4.2" y1="5" x2="10.2" y2="5" />
-            <line x1="3.4" y1="9" x2="9.4" y2="9" />
-            <line x1="2.6" y1="13" x2="8.6" y2="13" />
-          </svg>
-        </div>
-        <span class="brand-name">CORE CLARITY ARCHIVES</span>
+
+  <main class="archive-surface">
+    <header>
+      <a href="index.html" class="brand-id">CORE CLARITY ARCHIVES</a>
+      <div class="logo-container" aria-label="CCA Logo">
+        <div class="logo-box">CCA</div>
       </div>
-      <a href="index.html" class="back-btn">← TILLBAKA</a>
     </header>
 
-    <section>
-      <h1>TJÄNSTEVILLKOR – CORE CLARITY ARCHIVES</h1>
+    <div class="content">
+      <div class="back-row">
+        <a href="index.html" class="footer-box">← TILLBAKA</a>
+      </div>
 
-      <h2>1. Allmänt</h2>
-      <p>Dessa tjänstevillkor gäller när du köper och laddar ner digitalt utbildningsmaterial och interaktiva studieguider (inklusive Learn2Learn) från Core Clarity Archives. Genom att genomföra ett köp godkänner du dessa villkor.</p>
+      <section>
+        <h1>TJÄNSTEVILLKOR – CORE CLARITY ARCHIVES</h1>
 
-      <h2>2. Produkter och leverans</h2>
-      <p>Alla produkter som erbjuds är digitala filer (t.ex. interaktiva HTML-guider och dokument) avsedda för självstudier. Leverans sker digitalt direkt efter godkänd betalning via nedladdningslänk eller e-post. Inga fysiska varor skickas.</p>
+        <h2>1. Allmänt</h2>
+        <p>Dessa tjänstevillkor gäller när du köper och laddar ner digitalt utbildningsmaterial och interaktiva studieguider (inklusive Learn2Learn) från Core Clarity Archives. Genom att genomföra ett köp godkänner du dessa villkor.</p>
 
-      <h2>3. Betalning</h2>
-      <p>Betalning sker säkert via vår betalningsleverantör Stripe. Priser anges inklusive eventuella tillämpliga avgifter vid köptillfället.</p>
+        <h2>2. Produkter och leverans</h2>
+        <p>Alla produkter som erbjuds är digitala filer (t.ex. interaktiva HTML-guider och dokument) avsedda för självstudier. Leverans sker digitalt direkt efter godkänd betalning via nedladdningslänk eller e-post. Inga fysiska varor skickas.</p>
 
-      <h2>4. Ångerrätt och återbetalning</h2>
-      <p>Eftersom produkterna består av digitalt innehåll som levereras omedelbart vid köp, upphör den lagstadgade ångerrätten så snart nedladdningen eller åtkomsten till filen har påbörjats (enligt distansavtalslagen). Vid tekniska problem med en fil erbjuder vi dock alltid kostnadsfri support och ersättningsfil. Vi har även en goodwill policy du kan hänvisa till.</p>
+        <h2>3. Betalning</h2>
+        <p>Betalning sker säkert via vår betalningsleverantör Stripe. Priser anges inklusive eventuella tillämpliga avgifter vid köptillfället.</p>
 
-      <h2>5. Upphovsrätt och användning</h2>
-      <p>Allt material från Core Clarity Archives är skyddat av upphovsrätt. Ditt köp ger dig en personlig, icke-exklusiv licens att använda materialet för eget bruk. Det är inte tillåtet att kopiera, vidareförsälja, dela offentligt eller distribuera filerna till tredje part.</p>
+        <h2>4. Ångerrätt och återbetalning</h2>
+        <p>Eftersom produkterna består av digitalt innehåll som levereras omedelbart vid köp, upphör den lagstadgade ångerrätten så snart nedladdningen eller åtkomsten till filen har påbörjats (enligt distansavtalslagen). Vid tekniska problem med en fil erbjuder vi dock alltid kostnadsfri support och ersättningsfil. Vi har även en goodwill policy du kan hänvisa till.</p>
 
-      <h2>6. Kontakt och support</h2>
-      <p>Har du frågor om ditt köp eller behöver teknisk hjälp? Kontakta oss på: <a class="mail" href="mailto:coreclarity.arc@gmail.com">coreclarity.arc@gmail.com</a></p>
-    </section>
+        <h2>5. Upphovsrätt och användning</h2>
+        <p>Allt material från Core Clarity Archives är skyddat av upphovsrätt. Ditt köp ger dig en personlig, icke-exklusiv licens att använda materialet för eget bruk. Det är inte tillåtet att kopiera, vidareförsälja, dela offentligt eller distribuera filerna till tredje part.</p>
 
-    <div class="divider"></div>
+        <h2>6. Kontakt och support</h2>
+        <p>Har du frågor om ditt köp eller behöver teknisk hjälp? Kontakta oss på: <a class="mail" href="mailto:coreclarity.arc@gmail.com">coreclarity.arc@gmail.com</a></p>
+      </section>
 
-    <section lang="en">
-      <h1>TERMS OF SERVICE – CORE CLARITY ARCHIVES</h1>
+      <div class="divider"></div>
 
-      <h2>1. General</h2>
-      <p>These Terms of Service apply when you purchase and download digital educational materials and interactive study guides (including Learn2Learn) from Core Clarity Archives. By completing a purchase, you agree to these terms.</p>
+      <section lang="en">
+        <h1>TERMS OF SERVICE – CORE CLARITY ARCHIVES</h1>
 
-      <h2>2. Products and Delivery</h2>
-      <p>All products offered are digital files (such as interactive HTML guides and documents) intended for self-directed learning. Delivery takes place digitally immediately upon approved payment via download link or email. No physical items are shipped.</p>
+        <h2>1. General</h2>
+        <p>These Terms of Service apply when you purchase and download digital educational materials and interactive study guides (including Learn2Learn) from Core Clarity Archives. By completing a purchase, you agree to these terms.</p>
 
-      <h2>3. Payment</h2>
-      <p>Payments are processed securely through our payment provider, Stripe. Prices are displayed clearly at the time of checkout.</p>
+        <h2>2. Products and Delivery</h2>
+        <p>All products offered are digital files (such as interactive HTML guides and documents) intended for self-directed learning. Delivery takes place digitally immediately upon approved payment via download link or email. No physical items are shipped.</p>
 
-      <h2>4. Right of Withdrawal and Refunds</h2>
-      <p>Because our products consist of digital content delivered immediately upon purchase, the statutory right of withdrawal ceases once the download or access to the digital file has begun. However, if you experience any technical issues with a file, we always provide free support and a working replacement file. We also have a goodwill policy you can refer to.</p>
+        <h2>3. Payment</h2>
+        <p>Payments are processed securely through our payment provider, Stripe. Prices are displayed clearly at the time of checkout.</p>
 
-      <h2>5. Copyright and Usage</h2>
-      <p>All materials from Core Clarity Archives are protected by copyright. Your purchase grants you a personal, non-exclusive license to use the material for your own personal study. You may not copy, resell, publicly share, or distribute the files to third parties.</p>
+        <h2>4. Right of Withdrawal and Refunds</h2>
+        <p>Because our products consist of digital content delivered immediately upon purchase, the statutory right of withdrawal ceases once the download or access to the digital file has begun. However, if you experience any technical issues with a file, we always provide free support and a working replacement file. We also have a goodwill policy you can refer to.</p>
 
-      <h2>6. Contact and Support</h2>
-      <p>If you have questions about your purchase or need technical assistance, please contact us at: <a class="mail" href="mailto:coreclarity.arc@gmail.com">coreclarity.arc@gmail.com</a></p>
-    </section>
+        <h2>5. Copyright and Usage</h2>
+        <p>All materials from Core Clarity Archives are protected by copyright. Your purchase grants you a personal, non-exclusive license to use the material for your own personal study. You may not copy, resell, publicly share, or distribute the files to third parties.</p>
 
-    <div class="footer-note">
-      <a href="index.html" class="back-btn">← TILLBAKA TILL STARTSIDAN // BACK TO HOME</a>
+        <h2>6. Contact and Support</h2>
+        <p>If you have questions about your purchase or need technical assistance, please contact us at: <a class="mail" href="mailto:coreclarity.arc@gmail.com">coreclarity.arc@gmail.com</a></p>
+      </section>
     </div>
+
+    <footer>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="villkor.html" class="footer-box">VILLKOR</a>
+          <a href="integritet.html" class="footer-box">INTEGRITET</a>
+          <a href="om-oss.html" class="footer-box">OM OSS</a>
+        </div>
+        <a href="mailto:coreclarity.arc@gmail.com" class="contact-link">SUPPORT</a>
+      </div>
+    </footer>
   </main>
+
 </body>
 </html>
