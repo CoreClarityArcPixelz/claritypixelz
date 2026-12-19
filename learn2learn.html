@@ -1,1 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+ <title>LEARN 2 LEARN — Step-by-Step Guide | CORE CLARITY ARCHIVES</title>
+ <script src="https://cdn.tailwindcss.com"></script>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+<script>
+ tailwind.config = {
+   theme: {
+     extend: {
+       colors: {
+         slateBase: '#0F1216',
+         slateDeep: '#0F1216',
+         slateCard: '#151A21',
+         slateLight: '#1E252E',
+         borderSilver: 'rgba(139, 148, 149, 0.25)',
+         borderSilverStrong: 'rgba(88, 166, 255, 0.45)',
+         ink: '#F0F4F8',
+         mutedInk: '#8B9495',
+         silver: '#58A6FF',
+         silverLight: '#A5D6FF',
+         silverDark: '#79C0FF',
+       },
+       fontFamily: {
+         display: ['Cormorant Garamond', 'serif'],
+         sans: ['Plus Jakarta Sans', 'sans-serif'],
+         mono: ['JetBrains Mono', 'monospace'],
+       }
+     }
+   }
+ }
+</script>
+
+ <style>
+ * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+ html, body {
+   margin: 0; padding: 0; height: 100dvh; width: 100%;
+   background-color: #0F1216; color: #F0F4F8;
+   font-family: 'Plus Jakarta Sans', sans-serif;
+   overflow: hidden; user-select: none;
+ }
+ textarea, input, pre { user-select: text; }
+
+ .archive-surface {
+   position: relative;
+   background: linear-gradient(165deg, #1C242D 0%, #151A21 100%);
+   border: 1px solid rgba(139, 148, 149, 0.35);
+   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(240, 244, 248, 0.06);
+ }
+ .archive-surface::before {
+   content: ""; position: absolute; inset: 0; border-radius: inherit;
+   background: radial-gradient(circle at 50% 8%, rgba(88, 166, 255, 0.07), transparent 60%);
+   pointer-events: none;
+ }
+
+ /* Bookshelf CCA logo */
+ .logo-container {
+   position: relative;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   padding: 4px 0;
+ }
+ .logo-box {
+   border: 1px solid #C9D1D9;
+   border-radius: 6px;
+   padding: 3px 10px;
+   background: #0F1216;
+   font-family: 'Cormorant Garamond', serif;
+   font-weight: 700;
+   font-size: 0.95rem;
+   color: #F0F4F8;
+   z-index: 2;
+   position: relative;
+ }
+ .logo-container::before,
+ .logo-container::after {
+   content: '';
+   position: absolute;
+   left: -10px;
+   right: -10px;
+   height: 1px;
+   background: rgba(88, 166, 255, 0.4);
+   z-index: 1;
+   pointer-events: none;
+ }
+ .logo-container::before { top: 35%; box-shadow: 0 -3px 4px rgba(88, 166, 255, 0.1); }
+ .logo-container::after { bottom: 35%; box-shadow: 0 3px 4px rgba(88, 166, 255, 0.1); }
+
+ .cover-title {
+   font-size: clamp(2.15rem, 11vw, 4.2rem);
+   line-height: 1.05;
+   letter-spacing: 0.01em;
+   white-space: nowrap;
+ }
+ .cover-dot {
+   color: #8B9495;
+   font-size: 0.65em;
+   vertical-align: middle;
+   margin: 0 0.14em;
+ }
+ .cover-two {
+   color: #58A6FF;
+   font-style: italic;
+ }
+ .cover-meta {
+   font-size: clamp(0.56rem, 2.4vw, 0.6875rem);
+   letter-spacing: clamp(0.06em, 0.8vw, 0.12em);
+ }
+
+ .btn-next {
+   background: linear-gradient(135deg, #1E252E 0%, #151A21 100%);
+   color: #F0F4F8;
+   border: 1.5px solid #58A6FF;
+   box-shadow: 0 4px 0 #0A0D10, 0 10px 24px rgba(0, 0, 0, 0.55);
+   transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+ }
+ .btn-next:hover {
+   border-color: #79C0FF;
+   background: linear-gradient(135deg, #242E3A 0%, #192029 100%);
+ }
+ .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #0A0D10; }
+ .btn-next:disabled { opacity: 0.6; cursor: not-allowed; }
+
+ .btn-hand {
+   background: rgba(88, 166, 255, 0.06);
+   color: #A5D6FF;
+   border: 1px solid #58A6FF;
+   box-shadow: 0 3px 0 #0A0D10, 0 6px 14px rgba(0, 0, 0, 0.32);
+   transition: background 0.15s ease;
+ }
+ .btn-hand:hover { background: rgba(88, 166, 255, 0.15); }
+
+ .btn-break {
+   background: linear-gradient(180deg, #1C242D 0%, #151A21 100%);
+   color: #A5D6FF;
+   border: 1px solid rgba(88, 166, 255, 0.4);
+   box-shadow: 0 3px 0 #0A0D10;
+   transition: background 0.15s ease, border-color 0.15s ease;
+ }
+ .btn-break:hover {
+   background: rgba(88, 166, 255, 0.12);
+   border-color: #58A6FF;
+ }
+
+ @keyframes screenIn {
+   from { opacity: 0; transform: translateY(8px); }
+   to { opacity: 1; transform: translateY(0); }
+ }
+ @keyframes logoPulse {
+   0%, 100% {
+     transform: scale(1);
+     box-shadow: 0 0 0 0 rgba(88, 166, 255, 0.40), 0 0 26px rgba(88, 166, 255, 0.18);
+   }
+   50% {
+     transform: scale(1.07);
+     box-shadow: 0 0 0 16px rgba(88, 166, 255, 0), 0 0 38px rgba(88, 166, 255, 0.38);
+   }
+ }
+ .screen-animate { animation: screenIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+ .logo-pulse { animation: logoPulse 1.5s ease-in-out infinite; }
+
+ .card-scroll::-webkit-scrollbar { width: 4px; }
+ .card-scroll::-webkit-scrollbar-track { background: transparent; }
+ .card-scroll::-webkit-scrollbar-thumb { background: rgba(88, 166, 255, 0.35); border-radius: 4px; }
+ </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-full bg-slateBase text-ink">
+
+ <main id="screenViewport" class="flex-1 w-full max-w-md sm:max-w-lg mx-auto px-3 sm:px-5 pt-3 sm:pt-5 pb-2 flex flex-col justify-between overflow-hidden"></main>
+
+ <footer id="bottomBar" class="shrink-0 w-full max-w-md sm:max-w-lg mx-auto px-3 sm:px-5 pb-4 pt-1.5 bg-slateBase z-30">
+   <button id="primaryActionBtn" onclick="nextScreen()" class="btn-next w-full min-h-[54px] sm:min-h-[60px] px-4 py-2 rounded-xl font-mono font-bold text-[12px] sm:text-[13px] tracking-wider uppercase flex items-center justify-center text-center leading-tight cursor-pointer">
+     <span id="primaryBtnLabel">NEXT STEP — START GUIDE →</span>
+   </button>
+ </footer>
+
+ <!-- LOADING SCREEN -->
+ <div id="planLoadingModal" class="hidden fixed inset-0 z-50 bg-slateDeep/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center screen-animate">
+   <div class="logo-pulse w-28 h-28 rounded-full border-2 border-silver bg-slateCard flex flex-col items-center justify-center mb-6">
+     <span class="font-display font-bold text-4xl tracking-wider text-ink leading-none">CCA</span>
+     <span class="font-mono text-[8px] tracking-widest text-silverLight uppercase mt-1">ARCHIVES</span>
+   </div>
+   <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-wide">
+     Building your study plan...
+   </h2>
+   <p class="text-mutedInk text-xs sm:text-sm font-semibold mt-2 max-w-xs leading-relaxed">
+     Connecting to your study architect and crafting a personal 4-part roadmap.
+   </p>
+ </div>
+
+ <!-- FULLSCREEN STUDY PLAN MODAL -->
+ <div id="planFullscreenModal" class="hidden fixed inset-0 z-50 bg-slateDeep p-2.5 sm:p-4 flex flex-col h-[100dvh] w-full screen-animate">
+   <div class="flex-1 w-full max-w-lg mx-auto rounded-2xl border border-borderSilverStrong bg-slateCard shadow-[0_0_24px_rgba(88,166,255,0.14)] flex flex-col overflow-hidden">
+
+     <div class="shrink-0 p-4 pb-3 border-b border-borderSilver text-center space-y-2 relative">
+       <button onclick="closePlanFullscreen()" class="absolute top-3 right-3 h-8 px-2.5 rounded-lg bg-slateDeep border border-borderSilver font-mono text-[11px] font-bold text-ink uppercase cursor-pointer">✕</button>
+
+       <h2 id="fullscreenTitle" class="font-display font-bold text-xl sm:text-2xl tracking-wide text-silverLight uppercase pt-1 pr-7 leading-tight">
+         YOUR STUDY PLAN IS READY.
+       </h2>
+
+       <div class="space-y-1">
+         <p id="fullscreenGreetingEn" class="text-ink text-xs sm:text-sm font-bold leading-snug"></p>
+         <p id="fullscreenGreetingSv" class="text-mutedInk text-[11px] sm:text-xs font-medium leading-snug"></p>
+       </div>
+     </div>
+
+     <div class="flex-1 p-3 sm:p-4 flex flex-col overflow-hidden">
+       <div class="flex-1 rounded-xl bg-slateDeep border border-borderSilver p-3.5 sm:p-4 overflow-y-auto card-scroll">
+         <pre id="fullscreenPlanText" class="whitespace-pre-wrap text-ink text-xs sm:text-sm font-sans leading-relaxed"></pre>
+       </div>
+     </div>
+
+     <div class="shrink-0 p-3 sm:p-4 pt-0 space-y-2">
+       <div class="flex gap-2">
+         <button onclick="downloadGeneratedPlan()" class="btn-break flex-1 h-11 rounded-xl font-mono text-[11px] font-bold uppercase cursor-pointer">⬇ DOWNLOAD AGAIN</button>
+         <button onclick="copyGeneratedPlan()" class="btn-break flex-1 h-11 rounded-xl font-mono text-[11px] font-bold uppercase cursor-pointer">📋 COPY PLAN</button>
+       </div>
+       <button onclick="continueToNextStep()" class="btn-next w-full h-12 rounded-xl font-mono text-xs font-bold uppercase cursor-pointer">
+         NEXT STEP — HOW TO STUDY →
+       </button>
+     </div>
+
+   </div>
+ </div>
+
+ <!-- EXPLANATION MODAL -->
+ <div id="explainModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+   <div class="archive-surface w-full max-w-sm sm:max-w-md rounded-2xl p-6 border-l-4 border-l-silver space-y-4 screen-animate">
+     <div class="font-mono text-[11px] font-extrabold tracking-widest text-silver uppercase border-b border-borderSilver pb-2">
+       ✋ EXPLANATION <span class="text-mutedInk font-semibold">// FÖRKLARING</span>
+     </div>
+     <p id="explainModalTextEn" class="text-ink text-base font-bold leading-snug"></p>
+     <div class="h-px w-12 bg-silver/50"></div>
+     <p id="explainModalTextSv" class="text-mutedInk text-sm font-medium leading-snug"></p>
+     <button onclick="closeExplainModal()" class="btn-next w-full h-12 rounded-xl font-mono text-xs font-bold uppercase cursor-pointer">✓ I UNDERSTAND</button>
+   </div>
+ </div>
+
+ <!-- INSPIRATION MODAL -->
+ <div id="insightModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+   <div class="archive-surface w-full max-w-sm sm:max-w-md rounded-2xl p-6 border-l-4 border-l-silverLight space-y-4 screen-animate">
+     <div id="insightModalHeader" class="font-mono text-[11px] font-extrabold tracking-widest text-silverLight uppercase border-b border-borderSilver pb-2">✦ INSPIRATION</div>
+     <p id="insightModalTextEn" class="text-ink text-base font-bold leading-snug"></p>
+     <div class="h-px w-12 bg-silver/50"></div>
+     <p id="insightModalTextSv" class="text-mutedInk text-sm font-medium leading-snug"></p>
+     <button onclick="closeInsightModal()" class="btn-break w-full h-12 rounded-xl font-mono text-xs font-bold uppercase cursor-pointer">CONTINUE LESSON →</button>
+   </div>
+ </div>
+
+ <!-- CONTACT MODAL -->
+ <div id="contactModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+   <div class="archive-surface w-full max-w-sm sm:max-w-md rounded-2xl p-5 border-l-4 border-l-silver space-y-3 screen-animate">
+     <div class="flex items-center justify-between border-b border-borderSilver pb-2">
+       <span class="font-mono text-[11px] font-extrabold text-silver uppercase">✉ CONTACT // CORE CLARITY ARCHIVES</span>
+       <button onclick="closeContactModal()" class="px-2 py-1 rounded bg-slateLight border border-borderSilver text-ink font-mono text-xs font-bold cursor-pointer">✕</button>
+     </div>
+     <input id="contactName" type="text" placeholder="Your name / Ditt namn..." class="w-full rounded-lg bg-slateDeep border border-borderSilver p-2.5 text-ink text-sm outline-none focus:border-silver" />
+     <textarea id="contactMessage" rows="4" placeholder="Write your message / Skriv ditt meddelande..." class="w-full rounded-lg bg-slateDeep border border-borderSilver p-2.5 text-ink text-sm outline-none resize-none focus:border-silver"></textarea>
+     <button onclick="sendContactForm()" class="btn-next w-full py-3 rounded-xl font-mono text-xs font-bold uppercase cursor-pointer">SEND MESSAGE →</button>
+     <div class="text-center font-mono text-[10px] text-silverLight">coreclarity.arc@gmail.com</div>
+   </div>
+ </div>
+
+ <!-- PLAN / LESSON INDEX MODAL -->
+ <div id="indexModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+   <div class="archive-surface w-full max-w-sm sm:max-w-md max-h-[85dvh] rounded-2xl p-5 flex flex-col border border-borderSilver screen-animate">
+     <div class="flex items-center justify-between border-b border-borderSilver pb-3 mb-3 shrink-0">
+       <span class="font-mono text-xs font-extrabold text-silver uppercase">LESSON PLAN // SCHEMA</span>
+       <button onclick="closeIndexModal()" class="px-2.5 py-1 rounded bg-slateLight border border-borderSilver text-ink font-mono text-xs font-bold cursor-pointer">✕</button>
+     </div>
+     <div id="indexList" class="overflow-y-auto space-y-1.5 pr-1 card-scroll"></div>
+   </div>
+ </div>
+
+ <script>
+ const DAILY_LIMIT = 2;
+
+ const PERSONAL_GREETINGS = [
+   {
+     en: "Here is your personal study plan! Take a deep breath, trust the process, and take it one small step at a time — you've got this.",
+     sv: "Här är din personliga studieplan! Ta ett djupt andetag, lita på processen och ta ett litet steg i taget — du klarar det här."
+   },
+   {
+     en: "Great job taking the first step! What matters isn't speed, it's building your understanding piece by piece.",
+     sv: "Snyggt jobbat att du tog första steget! Det viktigaste är inte hur fort det går, utan att du bygger din kunskap bit för bit."
+   },
+   {
+     en: "Here you go — you now have a clear roadmap in front of you. Pen, notebook, focus. We believe in you!",
+     sv: "Varsågod — nu har du en tydlig karta framför dig. Penna, block, fokus. Vi tror på dig!"
+   }
+ ];
+
+ const PEPP_MESSAGES = [
+   {
+     tag: "✦ INSPIRATION 01 // SELF-BELIEF",
+     en: "You are more capable than you think. Trust the process and take the first step.",
+     sv: "Du kan mer än du tror. Lita på processen och ta det första steget."
+   },
+   {
+     tag: "✦ INSPIRATION 02 // YOUR VALUE",
+     en: "Time spent sharpening your mind is never wasted.",
+     sv: "Tid du lägger på att vässa dina tankar är aldrig bortkastad."
+   },
+   {
+     tag: "✦ INSPIRATION 03 // SUPPORT",
+     en: "Taking your future into your own hands takes courage. You’ve got this — and we’re here beside you at every step.",
+     sv: "Att ta din framtid i egna händer kräver mod. Du klarar det här — och vi finns här vid din sida i varje steg."
+   },
+   {
+     tag: "✦ INSPIRATION 04 // ACTIVE LEARNING",
+     en: "Reading gives you information. Explaining it in your own words makes it yours.",
+     sv: "Att läsa ger dig information. Att förklara med egna ord gör kunskapen till din."
+   }
+ ];
+
+ const STUDY_PLAN_PROMPT = `Agera som en pedagogisk lärare och studiearkitekt för CORE CLARITY ARCHIVES — LEARN 2 LEARN.
+Skapa en tydlig, tvåspråkig (Engelska först + Svenska under) studieplan uppdelad i 4 delar (Part 1: The Foundation, Part 2: Building Blocks, Part 3: Deepening, Part 4: Practice & Mastery) med 3 konkreta delmoment och 2 gratis YouTube-sökförslag per del.
+HÄR ÄR KUNDENS SLUTMÅL: `;
+
+ const SCREENS = [
+   {
+     type: 'cover',
+     btnLabel: 'NEXT STEP — START GUIDE →'
+   },
+   {
+     type: 'step',
+     stepCode: 'LESSON 01 // PREPARATION',
+     titleEn: 'STEP 1 — GET PENCIL, NOTEBOOK & A QUIET SPOT',
+     titleSv: 'STEG 1 — TA FRAM PENNA, BLOCK & LUGN PLATS',
+     bodyEn: 'Grab a pencil and a notebook. Sit somewhere quiet and silence phone notifications for deep focus.',
+     bodySv: 'Ta fram penna och anteckningsblock. Sätt dig lugnt och stäng av notiser på mobilen så att hjärnan får full fokus.',
+     explainEn: 'Handwriting activates more parts of the brain than reading passively on a screen.',
+     explainSv: 'Handskrift hjälper minnet mycket bättre än att bara läsa på en skärm.',
+     peppIdx: 0,
+     btnLabel: 'NEXT STEP — WRITE YOUR GOAL →'
+   },
+   {
+     type: 'step',
+     stepCode: 'LESSON 02 // REVERSE METHOD',
+     titleEn: 'STEP 2 — WRITE YOUR END GOAL',
+     titleSv: 'STEG 2 — SKRIV NER VAD DU VILL FÖRSTÅ',
+     bodyEn: 'Write 1–2 simple sentences on page 1 about what you want to understand when you finish.',
+     bodySv: 'Skriv 1–2 enkla meningar på sida 1 i ditt block om vad du vill förstå eller kunna när du är klar.',
+     explainEn: 'Starting with the end goal saves you from unnecessary information.',
+     explainSv: 'När du börjar med slutmålet slipper du läsa massor av onödig fakta.',
+     peppIdx: 1,
+     btnLabel: 'NEXT STEP — GENERATE STUDY PLAN →'
+   },
+   {
+     type: 'stepDecode',
+     stepCode: 'LESSON 03 // AI STUDY PLAN',
+     titleEn: 'STEP 3 — GENERATE YOUR STUDY PLAN',
+     titleSv: 'STEG 3 — HÄMTA DIN PERSONLIGA STUDIEPLAN',
+     explainEn: 'Enter your goal and press the button to automatically generate and download your study plan. You can create up to 2 study plans per day (resets at midnight).',
+     explainSv: 'Skriv in ditt mål här och tryck på knappen så skapas och laddas din studieplan ner automatiskt. Du kan skapa upp till 2 studieplaner per dygn (återställs vid midnatt).',
+     peppIdx: 2,
+     btnLabel: 'NEXT STEP — HOW TO STUDY →'
+   },
+   {
+     type: 'step',
+     stepCode: 'LESSON 04 // ACTIVE LEARNING',
+     titleEn: 'STEP 4 — PAUSE, NOTE & RECALL',
+     titleSv: 'STEG 4 — PAUSA, ANTECKNA & ÅTERBERÄTTA',
+     bodyEn: 'Work through parts 1–4 of your study plan. Pause, write in your own words, and recall out loud without peeking.',
+     bodySv: 'Arbeta igenom del 1 till 4 i din studieplan. Pausa, skriv med egna ord i blocket och återberätta högt utan att tjuvkika.',
+     explainEn: 'Testing yourself without looking is the fastest way to actually learn.',
+     explainSv: 'Att testa sig själv utan facit är det absolut snabbaste sättet att lära sig.',
+     peppIdx: 3,
+     btnLabel: 'START FROM THE BEGINNING'
+   }
+ ];
+
+ let currentIndex = 0;
+ let userGoalInput = '';
+ let lastGeneratedPlan = '';
+
+ function getTodayKey() {
+   return new Date().toISOString().slice(0, 10);
+ }
+
+ function getUsageCount() {
+   try {
+     const saved = JSON.parse(localStorage.getItem('cca_plan_usage') || '{}');
+     if (saved.date !== getTodayKey()) return 0;
+     return Number(saved.count || 0);
+   } catch {
+     return 0;
+   }
+ }
+
+ function incrementUsageCount() {
+   const count = getUsageCount() + 1;
+   localStorage.setItem('cca_plan_usage', JSON.stringify({ date: getTodayKey(), count }));
+   return count;
+ }
+
+ function buildSlimHeader(stepCode) {
+   return `
+     <div class="flex items-center justify-between gap-2">
+       <button onclick="prevScreen()" class="h-8 px-2.5 rounded-lg bg-slateDeep border border-borderSilverStrong text-silverLight font-mono text-xs font-bold shrink-0 cursor-pointer" aria-label="Back">←</button>
+       <span class="font-mono text-[10px] sm:text-[11px] font-bold text-silver uppercase tracking-wide text-center truncate min-w-0">${stepCode}</span>
+       <div class="flex items-center gap-1.5 shrink-0">
+         <button onclick="openContactModal()" class="h-8 px-2 rounded-lg bg-slateDeep border border-borderSilverStrong font-mono text-[11px] font-bold text-silverLight cursor-pointer" aria-label="Contact">✉</button>
+         <button onclick="openIndexModal()" class="h-8 px-2.5 rounded-lg bg-slateDeep border border-borderSilverStrong font-mono text-[10px] font-bold text-silverLight uppercase cursor-pointer">PLAN</button>
+       </div>
+     </div>
+   `;
+ }
+
+ function buildBottomActions(peppIdx) {
+   return `
+     <div class="pt-3 border-t border-borderSilver grid grid-cols-2 gap-2 shrink-0">
+       <button onclick="openExplainCurrent()" class="btn-hand py-2.5 px-3 rounded-xl font-mono text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer">
+         <span>✋ Explanation</span>
+       </button>
+       <button onclick="openPeppModal(${peppIdx})" class="btn-break py-2.5 px-3 rounded-xl font-mono text-[11px] font-bold uppercase flex items-center justify-center gap-1.5 cursor-pointer">
+         <span class="text-silver">✦</span><span>Inspiration</span>
+       </button>
+     </div>
+   `;
+ }
+
+ function renderScreen() {
+   const s = SCREENS[currentIndex];
+   const viewport = document.getElementById('screenViewport');
+   const bottomBar = document.getElementById('bottomBar');
+   const primaryLabel = document.getElementById('primaryBtnLabel');
+
+   if (s.type === 'stepDecode') {
+     bottomBar.classList.add('hidden');
+   } else {
+     bottomBar.classList.remove('hidden');
+   }
+
+   primaryLabel.textContent = s.btnLabel || 'NEXT STEP →';
+
+   if (s.type === 'cover') {
+     viewport.innerHTML = `
+       <div class="archive-surface flex-1 rounded-2xl p-5 sm:p-8 flex flex-col justify-between overflow-hidden screen-animate">
+         <div class="flex items-center justify-between gap-2 border-b border-borderSilver pb-3">
+           <span class="cover-meta font-mono font-bold text-mutedInk uppercase whitespace-nowrap">CORE CLARITY ARCHIVES</span>
+           <div class="logo-container" aria-label="CCA Logo">
+             <div class="logo-box">CCA</div>
+           </div>
+         </div>
+
+         <div class="my-auto py-4 text-center space-y-5">
+           <h1 class="cover-title font-display font-bold text-ink">
+             <span>Learn</span><span class="cover-dot">·</span><span class="cover-two">2</span><span class="cover-dot">·</span><span>Learn</span>
+           </h1>
+           <div class="h-0.5 w-12 bg-silver/70 rounded-full mx-auto"></div>
+           <div class="space-y-2.5 px-1">
+             <p class="text-silverLight text-lg sm:text-xl font-bold leading-snug">
+               One method. Four steps.<br>Learn faster.
+             </p>
+             <p class="text-mutedInk text-sm sm:text-base font-medium leading-snug">
+               En metod. Fyra steg.<br>Lär dig snabbare.
+             </p>
+           </div>
+         </div>
+
+         <div class="pt-3 border-t border-borderSilver flex items-center justify-between gap-2 font-mono text-[9.5px] sm:text-[10px] text-mutedInk">
+           <span class="truncate">© 2026 CORE CLARITY ARCHIVES</span>
+           <button onclick="openContactModal()" class="btn-break px-3 py-1.5 rounded-lg text-silverLight font-bold uppercase shrink-0 cursor-pointer">CONTACT</button>
+         </div>
+       </div>
+     `;
+   } else if (s.type === 'step') {
+     viewport.innerHTML = `
+       <div class="archive-surface flex-1 rounded-2xl p-5 sm:p-7 flex flex-col justify-between overflow-y-auto card-scroll screen-animate">
+         <div class="space-y-3 border-b border-borderSilver pb-3.5 shrink-0">
+           ${buildSlimHeader(s.stepCode)}
+           <div class="text-center space-y-1 pt-1">
+             <h2 class="text-ink text-[17px] sm:text-xl font-extrabold leading-snug">${s.titleEn}</h2>
+             <p class="font-mono text-[10px] sm:text-[11px] font-semibold text-silverLight leading-snug">${s.titleSv}</p>
+           </div>
+         </div>
+
+         <div class="my-auto py-5 space-y-3.5 text-center px-1">
+           <p class="text-ink text-base sm:text-lg font-semibold leading-relaxed">${s.bodyEn}</p>
+           <p class="text-mutedInk text-sm sm:text-[15px] font-medium leading-relaxed">${s.bodySv}</p>
+         </div>
+
+         ${buildBottomActions(s.peppIdx)}
+       </div>
+     `;
+   } else if (s.type === 'stepDecode') {
+     const used = getUsageCount();
+     const remaining = Math.max(0, DAILY_LIMIT - used);
+
+     viewport.innerHTML = `
+       <div class="archive-surface flex-1 rounded-2xl p-5 sm:p-6 flex flex-col justify-between overflow-y-auto card-scroll screen-animate">
+         <div class="space-y-2.5 border-b border-borderSilver pb-3 shrink-0">
+           ${buildSlimHeader(s.stepCode)}
+           <div class="text-center pt-1 space-y-0.5">
+             <h2 class="text-ink text-[17px] sm:text-xl font-extrabold leading-snug">${s.titleEn}</h2>
+             <p class="font-mono text-[10px] sm:text-[11px] font-semibold text-silverLight">${s.titleSv}</p>
+           </div>
+         </div>
+
+         <div class="my-auto py-3">
+           <div class="rounded-2xl border border-borderSilverStrong bg-slateDeep/95 p-3.5 sm:p-4 space-y-3 shadow-[0_0_22px_rgba(0,0,0,0.45)]">
+             <div class="space-y-1.5">
+               <label for="goalInput" class="block font-mono text-[10px] sm:text-[11px] font-bold text-silverLight uppercase tracking-wide">
+                 TYPE YOUR GOAL // SKRIV DITT MÅL:
+               </label>
+               <textarea id="goalInput" oninput="userGoalInput = this.value" rows="4" placeholder="e.g. I want to understand how photosynthesis works... / T.ex. Jag vill förstå hur fotosyntesen fungerar..." class="w-full rounded-xl bg-slateCard border border-borderSilver focus:border-silver p-3 text-ink text-sm font-medium outline-none resize-none placeholder:text-mutedInk/70">${userGoalInput}</textarea>
+             </div>
+
+             <button id="generatePlanBtn" onclick="activateOneClickMission()" class="btn-next w-full py-3.5 px-4 rounded-xl font-mono text-xs sm:text-[13px] font-bold tracking-wide uppercase cursor-pointer">
+               GENERATE MY STUDY PLAN →
+             </button>
+
+             <p class="text-center font-mono text-[10px] text-mutedInk leading-tight">
+               Max <span class="text-silverLight font-bold">${DAILY_LIMIT}</span> per day • Left today: <span class="text-silverLight font-bold">${remaining}/${DAILY_LIMIT}</span> (resets at midnight)
+             </p>
+           </div>
+         </div>
+
+         ${buildBottomActions(s.peppIdx)}
+       </div>
+     `;
+   }
+ }
+
+ function showLoadingScreen() {
+   document.getElementById('planLoadingModal').classList.remove('hidden');
+ }
+
+ function hideLoadingScreen() {
+   document.getElementById('planLoadingModal').classList.add('hidden');
+ }
+
+ function openPlanFullscreen(planText, greetingIdx, customTitle) {
+   const modal = document.getElementById('planFullscreenModal');
+   const greeting = PERSONAL_GREETINGS[(greetingIdx ?? Math.floor(Math.random() * PERSONAL_GREETINGS.length)) % PERSONAL_GREETINGS.length];
+   document.getElementById('fullscreenTitle').textContent = customTitle || "CONGRATS! YOUR STUDY PLAN IS DOWNLOADING.";
+   document.getElementById('fullscreenGreetingEn').textContent = greeting.en;
+   document.getElementById('fullscreenGreetingSv').textContent = greeting.sv;
+   if (typeof planText === 'string') {
+     document.getElementById('fullscreenPlanText').textContent = planText;
+   }
+   modal.classList.remove('hidden');
+ }
+
+ function closePlanFullscreen() {
+   document.getElementById('planFullscreenModal').classList.add('hidden');
+ }
+
+ function continueToNextStep() {
+   closePlanFullscreen();
+   nextScreen();
+ }
+
+ function escapeHtml(str) {
+   return String(str)
+     .replace(/&/g, "&amp;")
+     .replace(/</g, "&lt;")
+     .replace(/>/g, "&gt;")
+     .replace(/"/g, "&quot;")
+     .replace(/'/g, "&#039;");
+ }
+
+ function linkifyPlanText(rawText) {
+   const safe = escapeHtml(rawText);
+   return safe.replace(
+     /(https?:\/\/[^\s<]+)/g,
+     '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+   );
+ }
+
+ function downloadGeneratedPlan() {
+   const text = lastGeneratedPlan || document.getElementById('fullscreenPlanText')?.textContent || "";
+   if (!text) return;
+
+   const goalLabel = userGoalInput.trim() ? escapeHtml(userGoalInput.trim()) : "My personal study plan";
+   const formattedPlan = linkifyPlanText(text);
+
+   const htmlContent = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Plan — ${goalLabel} | CORE CLARITY ARCHIVES</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #0F1216;
+      color: #F0F4F8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, #1C242D 0%, #151A21 100%);
+      border: 1px solid rgba(139, 148, 149, 0.35);
+      border-radius: 14px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .brand {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #58A6FF;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+      color: #F0F4F8;
+    }
+    .goal {
+      font-size: 14px;
+      color: #A5D6FF;
+      margin: 0 0 20px 0;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(139, 148, 149, 0.25);
+    }
+    .plan {
+      white-space: pre-wrap;
+      font-size: 15px;
+      color: #C9D1D9;
+      background: #0F1216;
+      border: 1px solid rgba(88, 166, 255, 0.3);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .plan a {
+      color: #58A6FF;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(139, 148, 149, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #8B9495;
+    }
+    .btn {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.08);
+      border: 1px solid #58A6FF;
+      color: #A5D6FF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">CORE CLARITY ARCHIVES // LEARN 2 LEARN</div>
+    <h1>Your Personal Study Plan</h1>
+    <p class="goal"><strong>Goal:</strong> ${goalLabel}</p>
+    <div class="plan">${formattedPlan}</div>
+    <div class="footer">
+      <span>© 2026 CORE CLARITY ARCHIVES • coreclarity.arc@gmail.com</span>
+      <a class="btn" href="https://coreclarityarcpixelz.coreclarity-arc.workers.dev/learn2learn.html" target="_blank" rel="noopener noreferrer">Open guide again →</a>
+    </div>
+  </div>
+</body>
+</html>`;
+
+   const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement("a");
+   a.href = url;
+   a.download = "Learn2Learn-StudyPlan.html";
+   document.body.appendChild(a);
+   a.click();
+   document.body.removeChild(a);
+   setTimeout(() => URL.revokeObjectURL(url), 1000);
+ }
+
+ async function activateOneClickMission() {
+   const trimmedGoal = userGoalInput.trim();
+   if (!trimmedGoal) {
+     alert("Please type your goal first! / Skriv in ditt mål i rutan först!");
+     const inputEl = document.getElementById('goalInput');
+     if (inputEl) inputEl.focus();
+     return;
+   }
+
+   const cacheKey = `cca_plan_cache_${encodeURIComponent(trimmedGoal.toLowerCase())}`;
+   const cachedPlan = localStorage.getItem(cacheKey);
+
+   if (cachedPlan) {
+     lastGeneratedPlan = cachedPlan;
+     openPlanFullscreen(lastGeneratedPlan);
+     return;
+   }
+
+   if (getUsageCount() >= DAILY_LIMIT) {
+     openPlanFullscreen(
+       "You have used your 2 study plans for today. New spots open automatically at midnight — welcome back then!\n\nDu har använt dagens 2 studieplaner. Nya platser öppnas automatiskt vid midnatt — välkommen tillbaka då!",
+       0,
+       "DAILY LIMIT REACHED (2/2)"
+     );
+     return;
+   }
+
+   const btn = document.getElementById('generatePlanBtn');
+   const fullPrompt = STUDY_PLAN_PROMPT + '"' + trimmedGoal + '"';
+
+   if (btn) btn.disabled = true;
+   showLoadingScreen();
+
+   try {
+     const res = await fetch("https://coreclarityarcpixelz.coreclarity-arc.workers.dev/", {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify({ prompt: fullPrompt })
+     });
+
+     const data = await res.json();
+     if (!res.ok) {
+       throw new Error(data?.error || "Something went wrong on the server.");
+     }
+
+     lastGeneratedPlan = data.plan || "No response received.";
+
+     try {
+       localStorage.setItem(cacheKey, lastGeneratedPlan);
+     } catch (e) {
+       console.warn("Could not save to localStorage:", e);
+     }
+
+     incrementUsageCount();
+     hideLoadingScreen();
+     openPlanFullscreen(lastGeneratedPlan);
+     downloadGeneratedPlan();
+     renderScreen();
+   } catch (err) {
+     hideLoadingScreen();
+     openPlanFullscreen("Could not retrieve the study plan: " + err.message, 0, "SOMETHING WENT WRONG");
+   } finally {
+     if (btn) btn.disabled = false;
+   }
+ }
+
+ function copyGeneratedPlan() {
+   const text = document.getElementById('fullscreenPlanText')?.textContent || lastGeneratedPlan || "";
+   if (!text) return;
+   if (navigator.clipboard && navigator.clipboard.writeText) {
+     navigator.clipboard.writeText(text).then(() => alert("Study plan copied! / Studieplanen är kopierad!"));
+   }
+ }
+
+ function nextScreen() {
+   if (currentIndex < SCREENS.length - 1) { currentIndex++; renderScreen(); }
+   else { currentIndex = 0; renderScreen(); }
+ }
+ function prevScreen() { if (currentIndex > 0) { currentIndex--; renderScreen(); } }
+ function jumpToScreen(idx) { currentIndex = idx; closeIndexModal(); renderScreen(); }
+
+ function openExplainCurrent() {
+   const s = SCREENS[currentIndex];
+   if (!s?.explainEn) return;
+   document.getElementById('explainModalTextEn').textContent = s.explainEn;
+   document.getElementById('explainModalTextSv').textContent = s.explainSv || '';
+   document.getElementById('explainModal').classList.remove('hidden');
+ }
+ function closeExplainModal() { document.getElementById('explainModal').classList.add('hidden'); }
+
+ function openPeppModal(idx) {
+   const item = PEPP_MESSAGES[idx % PEPP_MESSAGES.length];
+   document.getElementById('insightModalHeader').textContent = item.tag;
+   document.getElementById('insightModalTextEn').textContent = item.en;
+   document.getElementById('insightModalTextSv').textContent = item.sv;
+   document.getElementById('insightModal').classList.remove('hidden');
+ }
+ function closeInsightModal() { document.getElementById('insightModal').classList.add('hidden'); }
+
+ function openContactModal() { document.getElementById('contactModal').classList.remove('hidden'); }
+ function closeContactModal() { document.getElementById('contactModal').classList.add('hidden'); }
+ function sendContactForm() {
+   const msg = document.getElementById('contactMessage').value.trim();
+   if (!msg) return;
+   window.location.href = `mailto:coreclarity.arc@gmail.com?subject=${encodeURIComponent("LEARN 2 LEARN")}&body=${encodeURIComponent(msg)}`;
+ }
+
+ function openIndexModal() {
+   document.getElementById('indexList').innerHTML = SCREENS.map((scr, i) => `
+     <button onclick="jumpToScreen(${i})" class="w-full text-left px-3.5 py-2.5 rounded-lg font-mono text-xs font-bold flex justify-between border cursor-pointer ${i === currentIndex ? 'bg-silver/20 text-silverLight border-silver' : 'bg-slateDeep text-ink border-borderSilver'}">
+       <span class="truncate">${String(i).padStart(2, '0')}. ${scr.titleEn || 'COVER // START'}</span>
+     </button>
+   `).join('');
+   document.getElementById('indexModal').classList.remove('hidden');
+ }
+ function closeIndexModal() { document.getElementById('indexModal').classList.add('hidden'); }
+
+ window.onload = renderScreen;
+ </script>
+</body>
+</html>
