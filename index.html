@@ -1,1 +1,252 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Learn2Learn // CORE CLARITY ARCHIVES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+      background-color: #0F1216; color: #F0F4F8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+    }
+
+    .archive-surface {
+      width: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(165deg, #1C242D 0%, #151A21 100%);
+      border: 1px solid rgba(139, 148, 149, 0.35);
+      border-radius: 0;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(139, 148, 149, 0.25);
+    }
+
+    .brand-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #8B9495;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .logo-box {
+      border: 1px solid #C9D1D9;
+      border-radius: 6px;
+      padding: 6px 16px;
+      background: #0F1216;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #F0F4F8;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Bookshelf shelf lines */
+    .logo-container::before,
+    .logo-container::after {
+      content: '';
+      position: absolute;
+      left: -15px;
+      right: -15px;
+      height: 1px;
+      background: rgba(88, 166, 255, 0.4);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .logo-container::before {
+      top: 35%;
+      box-shadow: 0 -3px 4px rgba(88, 166, 255, 0.1);
+    }
+
+    .logo-container::after {
+      bottom: 35%;
+      box-shadow: 0 3px 4px rgba(88, 166, 255, 0.1);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: auto 0;
+      padding: 16px 0;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #F0F4F8;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px 0;
+    }
+
+    .hero h1 span {
+      color: #58A6FF;
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #A5D6FF;
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .hero p.sv {
+      color: #8B9495;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-top: 4px;
+    }
+
+    /* Buy Button */
+    .buy-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #1E252E 0%, #151A21 100%);
+      border: 1.5px solid #58A6FF;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+      margin-top: 16px;
+    }
+
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      border-color: #79C0FF;
+    }
+
+    .buy-title {
+      font-family: 'Cormorant Garamond', serif;
+      color: #F0F4F8;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .buy-title span {
+      color: #58A6FF;
+      font-style: italic;
+    }
+
+    .buy-sub {
+      font-family: 'JetBrains Mono', monospace;
+      color: #58A6FF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Compact Footer */
+    footer {
+      border-top: 1px solid rgba(139, 148, 149, 0.25);
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-box {
+      border: 1px solid #58A6FF;
+      border-radius: 6px;
+      padding: 6px 12px;
+      background: rgba(88, 166, 255, 0.05);
+      color: #A5D6FF;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .footer-box:hover {
+      background: rgba(88, 166, 255, 0.15);
+    }
+
+    .contact-link {
+      color: #58A6FF !important;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="archive-surface">
+    <header>
+      <span class="brand-id">CORE CLARITY ARCHIVES</span>
+      <div class="logo-container" aria-label="CCA Logo">
+        <div class="logo-box">CCA</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Learn<span>2</span>Learn</h1>
+      <p>Earn some extra money per month and skip expensive courses – here is how you do it step by step.</p>
+      <p class="sv">Tjäna extra tusenlappar i månaden och slipp dyra kurser – så här gör du när ingen annan visar vägen, steg för steg.</p>
+
+      <a href="https://buy.stripe.com/eVq3cv7Loc3b6nj15cebu02" class="buy-btn">
+        <span class="buy-title">Köp Learn<span>2</span>Learn – 197 kr</span>
+        <span class="buy-sub">Öppna guiden direkt →</span>
+      </a>
+    </section>
+
+    <footer>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="villkor.html" class="footer-box">VILLKOR</a>
+          <a href="integritet.html" class="footer-box">INTEGRITET</a>
+          <a href="om-oss.html" class="footer-box">OM OSS</a>
+        </div>
+        <a href="mailto:coreclarity.arc@gmail.com" class="contact-link">SUPPORT</a>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
 
