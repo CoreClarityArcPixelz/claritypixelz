@@ -1,1 +1,286 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Integritetspolicy / Privacy Policy // CORE CLARITY ARCHIVES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+      background-color: #0F1216; color: #F0F4F8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+    }
+
+    .archive-surface {
+      width: 100%;
+      min-height: 100dvh;
+      background: linear-gradient(165deg, #1C242D 0%, #151A21 100%);
+      border: 1px solid rgba(139, 148, 149, 0.35);
+      border-radius: 0;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(139, 148, 149, 0.25);
+    }
+
+    .brand-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #8B9495;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .logo-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .logo-box {
+      border: 1px solid #C9D1D9;
+      border-radius: 6px;
+      padding: 6px 16px;
+      background: #0F1216;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #F0F4F8;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Bookshelf shelf lines */
+    .logo-container::before,
+    .logo-container::after {
+      content: '';
+      position: absolute;
+      left: -15px;
+      right: -15px;
+      height: 1px;
+      background: rgba(88, 166, 255, 0.4);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .logo-container::before {
+      top: 35%;
+      box-shadow: 0 -3px 4px rgba(88, 166, 255, 0.1);
+    }
+
+    .logo-container::after {
+      bottom: 35%;
+      box-shadow: 0 3px 4px rgba(88, 166, 255, 0.1);
+    }
+
+    /* Content */
+    .content {
+      width: 100%;
+      max-width: 720px;
+      margin: 28px auto;
+      flex: 1;
+      line-height: 1.65;
+    }
+
+    .back-row {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #F0F4F8;
+      margin: 0 0 18px 0;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #58A6FF;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 22px 0 6px 0;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #C9D1D9;
+      margin: 0 0 10px 0;
+    }
+
+    ul {
+      margin: 6px 0 12px 18px;
+      color: #C9D1D9;
+      font-size: 0.95rem;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    a.mail {
+      color: #A5D6FF;
+      text-decoration: underline;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(88, 166, 255, 0.5), transparent);
+      margin: 34px 0;
+    }
+
+    /* Compact Footer */
+    footer {
+      border-top: 1px solid rgba(139, 148, 149, 0.25);
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-box {
+      display: inline-block;
+      border: 1px solid #58A6FF;
+      border-radius: 6px;
+      padding: 6px 12px;
+      background: rgba(88, 166, 255, 0.05);
+      color: #A5D6FF;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      transition: background 0.15s ease;
+    }
+
+    .footer-box:hover {
+      background: rgba(88, 166, 255, 0.15);
+    }
+
+    .contact-link {
+      color: #58A6FF !important;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="archive-surface">
+    <header>
+      <a href="index.html" class="brand-id">CORE CLARITY ARCHIVES</a>
+      <div class="logo-container" aria-label="CCA Logo">
+        <div class="logo-box">CCA</div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="back-row">
+        <a href="index.html" class="footer-box">← TILLBAKA</a>
+      </div>
+
+      <section>
+        <h1>INTEGRITETSPOLICY (HANTERING AV KUNDUPPGIFTER) – CORE CLARITY ARCHIVES</h1>
+
+        <h2>1. Personuppgiftsansvarig</h2>
+        <p>Core Clarity Archives ansvarar för behandlingen av de personuppgifter som samlas in i samband med köp eller kontakt via webbplatsen. Kontakt: <a class="mail" href="mailto:coreclarity.arc@gmail.com">coreclarity.arc@gmail.com</a></p>
+
+        <h2>2. Vilka uppgifter samlar vi in och varför?</h2>
+        <p>Vi samlar endast in den information som krävs för att kunna leverera din produkt och ge kundsupport:</p>
+        <ul>
+          <li><strong>E-postadress och namn:</strong> Används för att leverera nedladdningslänkar, skicka kvitto och svara på supportärenden.</li>
+          <li><strong>Betalningsinformation:</strong> Kortuppgifter och transaktionsdata hanteras helt och hållet av vår betalningsleverantör Stripe. Core Clarity Archives lagrar eller ser aldrig dina fullständiga kortuppgifter.</li>
+        </ul>
+
+        <h2>3. Delning av uppgifter (Tredje part)</h2>
+        <p>Vi säljer eller delar aldrig dina uppgifter i marknadsföringssyfte. Uppgifter behandlas endast av nödvändiga tekniska leverantörer för att driva tjänsten:</p>
+        <ul>
+          <li>Stripe (för säker betalningshantering)</li>
+          <li>Cloudflare (för drift och säker visning av webbplatsen)</li>
+        </ul>
+
+        <h2>4. Lagringstid</h2>
+        <p>Vi sparar köphistorik och e-postkorrespondens endast så länge det krävs för att kunna ge dig tillgång till dina köpta filer, hantera supportärenden samt uppfylla lagstadgade bokföringskrav.</p>
+
+        <h2>5. Dina rättigheter (GDPR)</h2>
+        <p>Du har rätt att när som helst begära utdrag över vilka uppgifter vi har sparade om dig, begära rättelse eller be oss radera dina uppgifter (i den mån det inte strider mot lagstadgad bokföringsskyldighet). Skicka din begäran till: <a class="mail" href="mailto:coreclarity.arc@gmail.com">coreclarity.arc@gmail.com</a></p>
+      </section>
+
+      <div class="divider"></div>
+
+      <section lang="en">
+        <h1>PRIVACY POLICY – CORE CLARITY ARCHIVES</h1>
+
+        <h2>1. Data Controller</h2>
+        <p>Core Clarity Archives is responsible for the processing of personal data collected in connection with purchases or inquiries via our website. Contact: <a class="mail" href="mailto:coreclarity.arc@gmail.com">coreclarity.arc@gmail.com</a></p>
+
+        <h2>2. What Data We Collect and Why</h2>
+        <p>We only collect the minimum information required to deliver your digital product and provide customer support:</p>
+        <ul>
+          <li><strong>Email address and name:</strong> Used to deliver download links, send receipts, and respond to support requests.</li>
+          <li><strong>Payment information:</strong> Card details and transaction data are handled exclusively by our payment processor, Stripe. Core Clarity Archives never sees or stores your full card details.</li>
+        </ul>
+
+        <h2>3. Third-Party Services</h2>
+        <p>We never sell or share your personal data for marketing purposes. Data is only processed by essential technical service providers required to operate the platform:</p>
+        <ul>
+          <li>Stripe (for secure payment processing)</li>
+          <li>Cloudflare (for website hosting and security)</li>
+        </ul>
+
+        <h2>4. Data Retention</h2>
+        <p>We retain purchase records and support emails only as long as necessary to provide access to your purchased files, assist with support inquiries, and comply with legal accounting obligations.</p>
+
+        <h2>5. Your Rights (GDPR)</h2>
+        <p>You have the right to request access to the personal data we hold about you, request corrections, or ask us to delete your data (except where retention is required by law). To exercise your rights, contact us at: <a class="mail" href="mailto:coreclarity.arc@gmail.com">coreclarity.arc@gmail.com</a></p>
+      </section>
+    </div>
+
+    <footer>
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="villkor.html" class="footer-box">VILLKOR</a>
+          <a href="integritet.html" class="footer-box">INTEGRITET</a>
+          <a href="om-oss.html" class="footer-box">OM OSS</a>
+        </div>
+        <a href="mailto:coreclarity.arc@gmail.com" class="contact-link">SUPPORT</a>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>
 
